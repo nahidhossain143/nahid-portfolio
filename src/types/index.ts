@@ -1,20 +1,57 @@
 export type Domain = "blockchain" | "ai-ml" | "fullstack";
 
-export type PaperStatus = "accepted" | "conditional" | "review";
+export type PaperStatus =
+  | "published"
+  | "accepted"
+  | "conditional"
+  | "review"
+  | "preparation";
+
+export type ResearchCategory =
+  | "blockchain-systems"
+  | "ai-ml"
+  | "media-provenance"
+  | "llm-agents";
+
+export interface ArchitectureStage {
+  stage: string;
+  component: string;
+  detail: string;
+}
+
+export interface PublicationResult {
+  metric: string;
+  detail: string;
+}
 
 export interface Publication {
   id: string;
+  code: string;
   short: string;
   title: string;
   authors: string[];
+  authorContribution: string;
   venue: string | null;
   year: number;
   status: PaperStatus;
   domain: Domain;
   domainLabel: string;
+  category: ResearchCategory;
+  secondaryCategories?: ResearchCategory[];
   summary: string;
+  abstract: string;
+  problem: string;
+  methodology: string;
+  contributions: string[];
+  results: PublicationResult[];
   metrics: string[];
+  technologies: string[];
   keywords: string[];
+  architectureSteps: ArchitectureStage[];
+  /** Official DOI or publication URL when published. */
+  doiUrl?: string;
+  /** Direct PDF URL when publicly hosted. */
+  pdfUrl?: string;
   /** Related public repository, if any. */
   repoUrl?: string;
   bibKey: string;
@@ -39,14 +76,29 @@ export interface RepoData {
 
 export type CuratedKind = "research" | "private";
 
+export type SystemMaturity =
+  | "Research System"
+  | "Production Application"
+  | "Client Deployment"
+  | "Collaborative Mobile App"
+  | "Interactive Graphics Demo"
+  | "Smart Contract Prototype";
+
 export interface ProjectOverride {
   /** Repository name, matched case-insensitively. */
   repo: string;
   /** Owner, defaults to the portfolio owner. */
   owner?: string;
   title: string;
+  categoryLabel?: string;
+  maturity?: SystemMaturity;
   headline: string;
   summary: string;
+  problem?: string;
+  architecture?: string;
+  contribution?: string;
+  challenges?: string[];
+  blueprintNodes?: string[];
   domain: Domain;
   metrics: string[];
   highlights: string[];
@@ -66,8 +118,15 @@ export interface ProjectOverride {
 export interface Project {
   id: string;
   title: string;
+  categoryLabel: string;
+  maturity: SystemMaturity | null;
   headline: string;
   summary: string;
+  problem: string | null;
+  architecture: string | null;
+  contribution: string | null;
+  challenges: string[];
+  blueprintNodes: string[];
   domain: Domain;
   metrics: string[];
   highlights: string[];

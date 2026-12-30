@@ -9,7 +9,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const maxDuration = 30;
 
-const MODEL = "gemini-2.5-flash";
+const MODELS = ["gemini-3.5-flash-lite", "gemini-2.5-flash"] as const;
 const MAX_PROMPT_CHARS = 500;
 const MAX_ASSISTANT_CHARS = 4000;
 const MAX_MESSAGES = 12;
@@ -112,42 +112,51 @@ export async function POST(request: Request): Promise<Response> {
   const apiKey = process.env.GEMINI_API_KEY?.trim();
   if (!apiKey) return fallback();
 
-  let iterator: AsyncGenerator<{ text?: string }>;
-  try {
-    const ai = new GoogleGenAI({ apiKey });
-    iterator = await ai.models.generateContentStream({
-      model: MODEL,
-      contents: messages.map((m) => ({
-        role: m.role === "assistant" ? "model" : "user",
-        parts: [{ text: m.content }],
-      })),
-      config: {
-        systemInstruction: buildSystemInstruction(data ? summariseForPrompt(data) : "Live GitHub data unavailable."),
-        temperature: 0.4,
-        maxOutputTokens: 700,
-        thinkingConfig: { thinkingBudget: 0 },
-      },
-    });
-  } catch (error) {
-    console.error("[chat] Gemini request failed, using fallback:", error instanceof Error ? error.message : error);
+  const ai = new GoogleGenAI({ apiKey });
+  let iterator: AsyncGenerator<{ text?: string }> | null = null;
+  let first: IteratorResult<{ text?: string }> | null = null;
+
+  for (const model of MODELS) {
+    try {
+      const candidate = await ai.models.generateContentStream({
+        model,
+        contents: messages.map((m) => ({
+          role: m.role === "assistant" ? "model" : "user",
+          parts: [{ text: m.content }],
+        })),
+        config: {
+          systemInstruction: buildSystemInstruction(
+            data ? summariseForPrompt(data) : "Live GitHub data unavailable.",
+          ),
+          temperature: 0.35,
+          maxOutputTokens: 700,
+        },
+      });
+      // Pull the first chunk before committing, so model/quota errors cascade cleanly.
+      const firstChunk = await candidate.next();
+      iterator = candidate;
+      first = firstChunk;
+      break;
+    } catch (error) {
+      console.warn(`[chat] Gemini model ${model} unavailable:`, error instanceof Error ? error.message : error);
+    }
+  }
+
+  if (!iterator || !first) {
     return fallback();
   }
 
-  // Pull the first chunk before committing, so quota errors fall back cleanly.
-  let first: IteratorResult<{ text?: string }>;
-  try {
-    first = await iterator.next();
-  } catch (error) {
-    console.error("[chat] Gemini stream failed, using fallback:", error instanceof Error ? error.message : error);
-    return fallback();
-  }
+  const activeIterator = iterator;
+  const firstResult = first;
 
   const stream = new ReadableStream<Uint8Array>({
     async start(controller) {
       try {
-        if (!first.done && first.value.text) controller.enqueue(encoder.encode(first.value.text));
-        if (!first.done) {
-          for await (const chunk of iterator) {
+        if (!firstResult.done && firstResult.value.text) {
+          controller.enqueue(encoder.encode(firstResult.value.text));
+        }
+        if (!firstResult.done) {
+          for await (const chunk of activeIterator) {
             if (chunk.text) controller.enqueue(encoder.encode(chunk.text));
           }
         }
@@ -161,7 +170,7 @@ export async function POST(request: Request): Promise<Response> {
       }
     },
     cancel() {
-      void iterator.return?.(undefined);
+      void activeIterator.return?.(undefined);
     },
   });
 

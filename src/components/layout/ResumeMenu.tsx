@@ -43,7 +43,7 @@ export function ResumeMenu({ className }: { className?: string }) {
         )}
       >
         <FileText className="size-3.5 text-muted" aria-hidden />
-        <span>Resume</span>
+        <span>CVs</span>
         <ChevronDown className={cn("size-3.5 text-muted transition-transform", open && "rotate-180")} aria-hidden />
       </button>
 
@@ -52,19 +52,19 @@ export function ResumeMenu({ className }: { className?: string }) {
           <m.div
             id={menuId}
             role="menu"
-            aria-label="Download resume PDF"
+            aria-label="Download role-tailored CV PDF"
             initial={{ opacity: 0, y: 6, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 4, scale: 0.98 }}
             transition={{ type: "spring", stiffness: 450, damping: 32 }}
-            className="absolute right-0 top-full z-50 mt-2 w-68 rounded-xl border border-line bg-surface p-1.5 shadow-panel"
+            className="absolute right-0 top-full z-50 mt-2 w-74 rounded-xl border border-line bg-surface p-1.5 shadow-panel"
           >
             <div className="px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
-              Role-Tailored CVs (PDF)
+              Verified Professional CVs (PDF)
             </div>
             {resumes.map((item) => (
               <a
-                key={item.file}
+                key={item.id}
                 role="menuitem"
                 href={`/resumes/${item.file}`}
                 target="_blank"
@@ -74,9 +74,12 @@ export function ResumeMenu({ className }: { className?: string }) {
               >
                 <div>
                   <div className="text-xs font-semibold text-ink group-hover:text-signal-ink">{item.label}</div>
-                  <div className="mt-0.5 text-[11px] text-muted">{item.focus}</div>
+                  <div className="mt-0.5 text-[11px] leading-snug text-muted">{item.focus}</div>
                 </div>
-                <Download className="mt-0.5 size-3.5 shrink-0 text-muted transition-transform group-hover:translate-y-0.5 group-hover:text-ink" aria-hidden />
+                <Download
+                  className="mt-0.5 size-3.5 shrink-0 text-muted transition-transform group-hover:translate-y-0.5 group-hover:text-ink"
+                  aria-hidden
+                />
               </a>
             ))}
           </m.div>

@@ -9,10 +9,10 @@ export function Projects({ data }: { data: PortfolioData }) {
       <div className="container-page">
         <SectionHeading
           id="work-heading"
-          index="02"
-          eyebrow="Systems & Repositories"
-          title="Live GitHub projects enriched with research benchmarks."
-          description="Synced hourly from GitHub and paired with architecture notes and verified evaluation metrics. Click any card to inspect its highlights and read its live repository README."
+          index="03"
+          eyebrow="Featured Engineering Projects"
+          title="Research implementations, commercial platforms, and interactive systems."
+          description="Synced hourly with GitHub and paired with problem statements, system architecture topologies, personal contributions, and engineering challenges. Select any card for a deep-dive brief and live repository README."
         />
 
         <GitHubPulse stats={data.stats} />

@@ -4,7 +4,20 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, m } from "motion/react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { ArrowUpRight, BookOpen, CheckCircle2, ExternalLink, GitFork, Loader2, Lock, Star, X } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  BookOpen,
+  CheckCircle2,
+  Cpu,
+  ExternalLink,
+  GitFork,
+  Loader2,
+  Lock,
+  Star,
+  Wrench,
+  X,
+} from "lucide-react";
 import { DomainTag, MetricPill } from "@/components/ui/Badges";
 import type { Project } from "@/types";
 import { formatDate, languageColor } from "@/lib/utils";
@@ -80,7 +93,7 @@ function ReadmeViewer({ owner, repo }: { owner: string; repo: string }) {
   if (!state.data.content) {
     return (
       <div className="rounded-xl border border-line bg-bg p-5 text-xs text-muted">
-        This repository does not include a root <code className="font-mono">README.md</code> yet. Use the architecture highlights above or inspect the source tree on GitHub.
+        This repository does not include a root <code className="font-mono">README.md</code> yet. Review the engineering breakdown above or inspect the source tree on GitHub.
       </div>
     );
   }
@@ -92,7 +105,9 @@ function ReadmeViewer({ owner, repo }: { owner: string; repo: string }) {
       <div className="mb-4 flex items-center justify-between border-b border-line pb-2.5 font-mono text-[11px] text-muted">
         <span className="inline-flex items-center gap-1.5">
           <BookOpen className="size-3.5 text-signal-ink" aria-hidden />
-          <span>{owner}/{repo} / README.md</span>
+          <span>
+            {owner}/{repo} / README.md
+          </span>
         </span>
         <a
           href={state.data.htmlUrl}
@@ -142,20 +157,41 @@ export function ProjectDrawer({
   onClose: () => void;
 }) {
   const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const drawerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     if (!project) return;
     const prevOverflow = document.body.style.overflow;
+    const prevFocused = document.activeElement as HTMLElement | null;
     document.body.style.overflow = "hidden";
     closeBtnRef.current?.focus();
 
     function onKey(e: KeyboardEvent) {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") {
+        onClose();
+        return;
+      }
+      if (e.key === "Tab" && drawerRef.current) {
+        const focusables = drawerRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])',
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     }
     window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKey);
+      prevFocused?.focus?.();
     };
   }, [project, onClose]);
 
@@ -179,23 +215,21 @@ export function ProjectDrawer({
           />
 
           <m.aside
+            ref={drawerRef}
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "spring", stiffness: 360, damping: 36 }}
             className="relative z-10 flex h-full w-full max-w-2xl flex-col border-l border-line bg-surface shadow-panel"
           >
-            {/* Sticky Inverted Header */}
+            {/* Sticky Header */}
             <div className="spot flex items-start justify-between gap-4 border-b border-line px-5 py-4 sm:px-6">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <DomainTag domain={project.domain} />
-                  {project.role && (
-                    <span className="font-mono text-[11px] text-muted">{project.role}</span>
-                  )}
-                  {project.curatedKind === "research" && (
-                    <span className="rounded-full bg-signal-soft px-2 py-0.5 font-mono text-[10px] font-medium text-signal-ink">
-                      Research System
+                  <DomainTag domain={project.domain} label={project.categoryLabel} />
+                  {project.maturity && (
+                    <span className="rounded-full border border-line bg-surface px-2.5 py-0.5 font-mono text-[10px] font-medium text-ink">
+                      {project.maturity}
                     </span>
                   )}
                   {project.curatedKind === "private" && (
@@ -222,7 +256,7 @@ export function ProjectDrawer({
               </button>
             </div>
 
-            {/* Scrollable Drawer Content */}
+            {/* Scrollable Body */}
             <div className="scrollbar-thin flex-1 space-y-6 overflow-y-auto p-5 sm:p-6">
               {/* Action Links + Live Stats */}
               <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-bg p-3.5">
@@ -249,7 +283,7 @@ export function ProjectDrawer({
                       </span>
                     </>
                   )}
-                  {project.pushedAt && <span>Updated {formatDate(project.pushedAt)}</span>}
+                  {project.pushedAt && <span>Synced {formatDate(project.pushedAt)}</span>}
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
@@ -271,16 +305,37 @@ export function ProjectDrawer({
                       rel="noopener noreferrer"
                       className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-line bg-surface px-3 text-xs font-semibold text-ink transition-colors hover:border-line-strong"
                     >
-                      <span>View on GitHub</span>
+                      <span>GitHub Repository</span>
                       <ArrowUpRight className="size-3.5" aria-hidden />
                     </a>
                   )}
                 </div>
               </div>
 
-              {/* Overview & Metrics */}
+              {/* System Schematic Banner */}
+              <div className="dot-matrix rounded-xl border border-line bg-subtle/45 p-4">
+                <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+                  System Pipeline Topology
+                </div>
+                <div className="mt-2.5 flex flex-wrap items-center gap-2">
+                  {project.blueprintNodes.map((node, i, arr) => (
+                    <div key={node} className="inline-flex items-center gap-2">
+                      <span className="rounded-lg border border-line bg-surface px-3 py-1.5 font-mono text-xs font-semibold text-ink shadow-2xs">
+                        {node}
+                      </span>
+                      {i < arr.length - 1 && (
+                        <ArrowRight className="size-3.5 text-signal-ink" aria-hidden />
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Overview & Verified Metrics */}
               <div>
-                <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">Overview</h3>
+                <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+                  System Overview
+                </h3>
                 <p className="mt-2 text-sm leading-relaxed text-ink/90">{project.summary}</p>
 
                 {project.metrics.length > 0 && (
@@ -292,11 +347,64 @@ export function ProjectDrawer({
                 )}
               </div>
 
-              {/* Curated Architecture Highlights */}
+              {/* Problem, Technical Architecture & Personal Contribution */}
+              {(project.problem || project.architecture || project.contribution) && (
+                <div className="grid gap-3.5 sm:grid-cols-2">
+                  {project.problem && (
+                    <div className="rounded-xl border border-line bg-bg p-4 sm:col-span-2">
+                      <h3 className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+                        Problem Addressed
+                      </h3>
+                      <p className="mt-1.5 text-xs leading-relaxed text-ink/90">{project.problem}</p>
+                    </div>
+                  )}
+
+                  {project.architecture && (
+                    <div className="rounded-xl border border-line bg-bg p-4">
+                      <div className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+                        <Cpu className="size-3 text-signal-ink" aria-hidden />
+                        <span>Technical Architecture</span>
+                      </div>
+                      <p className="mt-1.5 text-xs leading-relaxed text-ink/90">{project.architecture}</p>
+                    </div>
+                  )}
+
+                  {project.contribution && (
+                    <div className="rounded-xl border border-line bg-bg p-4">
+                      <div className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+                        <Wrench className="size-3 text-signal-ink" aria-hidden />
+                        <span>Personal Contribution</span>
+                      </div>
+                      <p className="mt-1.5 text-xs leading-relaxed text-ink/90">{project.contribution}</p>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* Key Engineering Challenges */}
+              {project.challenges.length > 0 && (
+                <div>
+                  <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+                    Key Engineering Challenges
+                  </h3>
+                  <ul className="mt-2.5 space-y-2">
+                    {project.challenges.map((challenge) => (
+                      <li
+                        key={challenge}
+                        className="rounded-xl border border-line bg-bg px-3.5 py-2.5 text-xs leading-relaxed text-ink/90"
+                      >
+                        {challenge}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {/* Key Implementation Results */}
               {project.highlights.length > 0 && (
                 <div>
                   <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
-                    Key Engineering &amp; Research Results
+                    Implementation Highlights &amp; Verified Results
                   </h3>
                   <ul className="mt-2.5 space-y-2">
                     {project.highlights.map((item) => (
@@ -312,7 +420,9 @@ export function ProjectDrawer({
               {/* Stack */}
               {project.stack.length > 0 && (
                 <div>
-                  <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">Technology Stack</h3>
+                  <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+                    Technology Stack
+                  </h3>
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     {project.stack.map((tech) => (
                       <span
@@ -326,18 +436,18 @@ export function ProjectDrawer({
                 </div>
               )}
 
-              {/* Live README or Research System Note */}
+              {/* Live README or Honest Repository Status */}
               <div>
                 <h3 className="mb-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
-                  {project.owner && project.repoName ? "Live Repository README" : "Repository Status"}
+                  {project.owner && project.repoName ? "Live Repository README" : "Repository Availability"}
                 </h3>
                 {project.owner && project.repoName ? (
                   <ReadmeViewer key={project.id} owner={project.owner} repo={project.repoName} />
                 ) : (
                   <div className="rounded-xl border border-line bg-bg p-5 text-xs leading-relaxed text-muted">
                     {project.curatedKind === "private"
-                      ? "This commercial full-stack codebase is maintained in a private GitHub repository. Reach out via email for a live walkthrough or architecture review."
-                      : "This research system corresponds to an active IEEE ICCIT 2026 paper or manuscript under review. Once the public artifact repository is released on GitHub, this drawer will automatically sync and render its live README."}
+                      ? "This commercial full-stack codebase is maintained in a private GitHub repository. Contact Nahid via email for a live architecture walkthrough or code review."
+                      : "This research implementation accompanies an IEEE ICCIT 2026 paper or active manuscript under review. Once the artifact repository is made public on GitHub, this drawer automatically syncs and renders its live README."}
                   </div>
                 )}
               </div>

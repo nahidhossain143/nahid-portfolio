@@ -1,122 +1,136 @@
 @import "tailwindcss";
 
-/* Class-based dark mode driven by next-themes. Components avoid `dark:` and
-   rely on tokens instead, so polarity blocks can re-scope them locally. */
+/* Class-based dark mode driven by next-themes. Components rely on semantic
+   canvas tokens so light, dark, and architectural plates stay WCAG AA-compliant. */
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ---------------------------------------------------------------------------
-   Canvas tokens
+   Editorial Research & Systems Engineering Tokens
    --------------------------------------------------------------------------- */
 :root {
-  --bg: #f7f7f4;
+  --bg: #f8f8f5;
   --surface: #ffffff;
-  --subtle: #efefeb;
-  --ink: #111113;
-  --muted: #55555b;
-  --line: #e4e4e0;
-  --line-strong: #cfcfc9;
+  --subtle: #f0f0ec;
+  --ink: #101114;
+  --muted: #52545c;
+  --line: #e3e3dd;
+  --line-strong: #c9c9c1;
 
-  --signal: #10b981;
-  --signal-ink: #047857;
-  --signal-soft: rgb(16 185 129 / 0.12);
+  --signal: #0d9488;
+  --signal-ink: #0f766e;
+  --signal-soft: rgb(13 148 136 / 0.11);
 
   --cobalt-ink: #1d4ed8;
-  --cobalt-soft: rgb(37 99 235 / 0.1);
-  --amber-ink: #a14a05;
-  --amber-soft: rgb(217 119 6 / 0.12);
-  --slate-ink: #3f4b5c;
-  --slate-soft: rgb(71 85 105 / 0.12);
+  --cobalt-soft: rgb(37 99 235 / 0.09);
+  --amber-ink: #9a4a06;
+  --amber-soft: rgb(217 119 6 / 0.11);
+  --slate-ink: #374151;
+  --slate-soft: rgb(71 85 105 / 0.11);
+  --violet-ink: #5b21b6;
+  --violet-soft: rgb(109 40 217 / 0.09);
 
-  --warn-ink: #a14a05;
+  --warn-ink: #9a4a06;
   --warn-soft: rgb(217 119 6 / 0.12);
 
-  --grid-line: rgb(17 17 19 / 0.05);
-  --shadow-panel: 0 24px 60px -24px rgb(17 17 19 / 0.28);
+  --grid-line: rgb(16 17 20 / 0.045);
+  --shadow-panel: 0 20px 50px -20px rgb(16 17 20 / 0.16), 0 2px 8px -2px rgb(16 17 20 / 0.06);
+  --shadow-card: 0 1px 2px 0 rgb(16 17 20 / 0.04), 0 8px 24px -12px rgb(16 17 20 / 0.08);
   color-scheme: light;
 }
 
 .dark {
-  --bg: #0a0b0e;
-  --surface: #12141a;
-  --subtle: #181b22;
+  --bg: #090a0e;
+  --surface: #101218;
+  --subtle: #161922;
   --ink: #f3f3f0;
-  --muted: #a3a6ae;
-  --line: #22252e;
-  --line-strong: #343846;
+  --muted: #9fa3ad;
+  --line: #202430;
+  --line-strong: #323848;
 
-  --signal-ink: #34d399;
-  --signal-soft: rgb(16 185 129 / 0.16);
+  --signal: #14b8a6;
+  --signal-ink: #2dd4bf;
+  --signal-soft: rgb(20 184 166 / 0.15);
 
-  --cobalt-ink: #7aa7ff;
-  --cobalt-soft: rgb(37 99 235 / 0.2);
-  --amber-ink: #f5b544;
-  --amber-soft: rgb(217 119 6 / 0.2);
-  --slate-ink: #a9b4c4;
-  --slate-soft: rgb(148 163 184 / 0.16);
+  --cobalt-ink: #82adff;
+  --cobalt-soft: rgb(59 130 246 / 0.18);
+  --amber-ink: #f6b749;
+  --amber-soft: rgb(217 119 6 / 0.18);
+  --slate-ink: #b2bccb;
+  --slate-soft: rgb(148 163 184 / 0.15);
+  --violet-ink: #c4b5fd;
+  --violet-soft: rgb(139 92 246 / 0.18);
 
-  --warn-ink: #f5b544;
-  --warn-soft: rgb(217 119 6 / 0.2);
+  --warn-ink: #f6b749;
+  --warn-soft: rgb(217 119 6 / 0.18);
 
-  --grid-line: rgb(243 243 240 / 0.04);
-  --shadow-panel: 0 24px 60px -24px rgb(0 0 0 / 0.7);
+  --grid-line: rgb(243 243 240 / 0.038);
+  --shadow-panel: 0 24px 64px -24px rgb(0 0 0 / 0.75);
+  --shadow-card: 0 1px 0 0 rgb(255 255 255 / 0.03) inset, 0 12px 28px -16px rgb(0 0 0 / 0.6);
   color-scheme: dark;
 }
 
 /* ---------------------------------------------------------------------------
-   Polarity blocks (signature Light / Dark Mix)
-   .spot   : always obsidian. Inverted in light mode, native in dark mode.
-   .callout: native in light mode, inverted to chalk in dark mode.
-   Each block re-declares the canvas tokens so children stay AA-compliant.
+   Architectural Obsidian Plate (.spot) & Elevated Editorial Callout (.callout)
    --------------------------------------------------------------------------- */
 .spot {
-  --bg: #0d0e12;
-  --surface: #15171d;
-  --subtle: #1b1e26;
+  --bg: #0c0e13;
+  --surface: #13161f;
+  --subtle: #191d28;
   --ink: #f4f4f0;
-  --muted: #a7aab2;
-  --line: #262a34;
-  --line-strong: #3a3f4c;
-  --signal-ink: #34d399;
-  --signal-soft: rgb(16 185 129 / 0.16);
-  --cobalt-ink: #7aa7ff;
-  --cobalt-soft: rgb(37 99 235 / 0.2);
-  --amber-ink: #f5b544;
-  --amber-soft: rgb(217 119 6 / 0.2);
-  --slate-ink: #a9b4c4;
-  --slate-soft: rgb(148 163 184 / 0.16);
-  --warn-ink: #f5b544;
-  --warn-soft: rgb(217 119 6 / 0.2);
-  --grid-line: rgb(244 244 240 / 0.05);
+  --muted: #a3a7b2;
+  --line: #252936;
+  --line-strong: #373d4e;
+  --signal: #14b8a6;
+  --signal-ink: #2dd4bf;
+  --signal-soft: rgb(20 184 166 / 0.16);
+  --cobalt-ink: #82adff;
+  --cobalt-soft: rgb(59 130 246 / 0.18);
+  --amber-ink: #f6b749;
+  --amber-soft: rgb(217 119 6 / 0.18);
+  --slate-ink: #b2bccb;
+  --slate-soft: rgb(148 163 184 / 0.15);
+  --violet-ink: #c4b5fd;
+  --violet-soft: rgb(139 92 246 / 0.18);
+  --warn-ink: #f6b749;
+  --warn-soft: rgb(217 119 6 / 0.18);
+  --grid-line: rgb(244 244 240 / 0.045);
   background-color: var(--bg);
   color: var(--ink);
   color-scheme: dark;
 }
 
-.dark .callout {
-  --bg: #f4f4f0;
-  --surface: #f4f4f0;
-  --subtle: #e8e8e3;
-  --ink: #111113;
-  --muted: #4d4d53;
-  --line: #d6d6d0;
-  --line-strong: #c2c2bb;
-  --signal-ink: #047857;
-  --signal-soft: rgb(16 185 129 / 0.14);
-  --cobalt-ink: #1d4ed8;
-  --cobalt-soft: rgb(37 99 235 / 0.1);
-  --amber-ink: #a14a05;
-  --amber-soft: rgb(217 119 6 / 0.12);
-  --slate-ink: #3f4b5c;
-  --slate-soft: rgb(71 85 105 / 0.12);
-  --warn-ink: #a14a05;
-  --warn-soft: rgb(217 119 6 / 0.12);
-  --grid-line: rgb(17 17 19 / 0.05);
-  color-scheme: light;
-}
-
 .callout {
   background-color: var(--surface);
   color: var(--ink);
+  box-shadow: var(--shadow-card);
+}
+
+/* Subtle desktop-only pointer spotlight for interactive cards */
+.interactive-card {
+  position: relative;
+  background-color: var(--surface);
+  box-shadow: var(--shadow-card);
+  transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .interactive-card::before {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 220ms ease;
+    background: radial-gradient(
+      420px circle at var(--spot-x, 50%) var(--spot-y, 0%),
+      var(--signal-soft),
+      transparent 70%
+    );
+  }
+  .interactive-card:hover::before {
+    opacity: 0.7;
+  }
 }
 
 /* ---------------------------------------------------------------------------
@@ -139,6 +153,8 @@
   --color-amber-soft: var(--amber-soft);
   --color-slate-ink: var(--slate-ink);
   --color-slate-soft: var(--slate-soft);
+  --color-violet-ink: var(--violet-ink);
+  --color-violet-soft: var(--violet-soft);
   --color-warn-ink: var(--warn-ink);
   --color-warn-soft: var(--warn-soft);
 
@@ -147,6 +163,7 @@
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --shadow-panel: var(--shadow-panel);
+  --shadow-card: var(--shadow-card);
 }
 
 /* ---------------------------------------------------------------------------
@@ -155,7 +172,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 5.25rem;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -200,12 +217,17 @@
   background-image:
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 28px 28px;
+  background-size: 32px 32px;
+}
+
+@utility dot-matrix {
+  background-image: radial-gradient(var(--line-strong) 1px, transparent 1px);
+  background-size: 20px 20px;
 }
 
 @utility container-page {
   width: 100%;
-  max-width: 76rem;
+  max-width: 78rem;
   margin-inline: auto;
   padding-inline: 1.25rem;
   @media (width >= 48rem) {
@@ -229,7 +251,7 @@
 }
 
 @utility animate-pulse-dot {
-  animation: pulse-dot 2s ease-in-out infinite;
+  animation: pulse-dot 2.2s ease-in-out infinite;
 }
 
 @keyframes typing {

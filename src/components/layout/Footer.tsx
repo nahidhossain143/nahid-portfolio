@@ -1,5 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
-import { navLinks, profile, resumes } from "@/data/profile";
+import { education, navLinks, profile, resumes } from "@/data/profile";
 import type { GitHubStats } from "@/types";
 import { formatDate } from "@/lib/utils";
 
@@ -13,10 +13,17 @@ export function Footer({ stats }: { stats: GitHubStats }) {
               <span className="inline-flex size-8 items-center justify-center rounded-lg border border-line bg-surface font-mono text-sm font-semibold">
                 {profile.monogram}
               </span>
-              <span className="font-display text-base font-semibold text-ink">{profile.name}</span>
+              <div>
+                <span className="block font-display text-base font-semibold leading-tight text-ink">
+                  {profile.name}
+                </span>
+                <span className="block font-mono text-[10.5px] text-muted">
+                  {education.degree} · {education.schoolShort}
+                </span>
+              </div>
             </div>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted">
-              {profile.tagline}. Based in {profile.location}.
+              {profile.heroDescription}
             </p>
             <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 font-mono text-[11px] text-muted">
               <span className="size-1.5 rounded-full bg-signal animate-pulse-dot" aria-hidden />
@@ -37,26 +44,21 @@ export function Footer({ stats }: { stats: GitHubStats }) {
                     </a>
                   </li>
                 ))}
-                <li>
-                  <a href="#contact" className="text-ink/85 transition-colors hover:text-signal-ink">
-                    Contact
-                  </a>
-                </li>
               </ul>
             </div>
 
             <div>
-              <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">Resumes</h3>
+              <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">Professional CVs</h3>
               <ul className="mt-3 space-y-2 text-sm">
                 {resumes.map((r) => (
-                  <li key={r.file}>
+                  <li key={r.id}>
                     <a
                       href={`/resumes/${r.file}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 text-ink/85 transition-colors hover:text-signal-ink"
                     >
-                      <span>{r.label}</span>
+                      <span>{r.shortLabel}</span>
                       <ArrowUpRight className="size-3 text-muted" aria-hidden />
                     </a>
                   </li>
@@ -65,7 +67,7 @@ export function Footer({ stats }: { stats: GitHubStats }) {
             </div>
 
             <div>
-              <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">Profiles</h3>
+              <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">Profiles &amp; Contact</h3>
               <ul className="mt-3 space-y-2 text-sm">
                 <li>
                   <a
@@ -91,11 +93,14 @@ export function Footer({ stats }: { stats: GitHubStats }) {
                 </li>
                 <li>
                   <a href={`mailto:${profile.email}`} className="text-ink/85 transition-colors hover:text-signal-ink">
-                    Email
+                    {profile.email}
                   </a>
                 </li>
                 <li>
-                  <a href={profile.phoneHref} className="font-mono text-xs tabular-nums text-ink/85 transition-colors hover:text-signal-ink">
+                  <a
+                    href={profile.phoneHref}
+                    className="font-mono text-xs tabular-nums text-ink/85 transition-colors hover:text-signal-ink"
+                  >
                     {profile.phone}
                   </a>
                 </li>
