@@ -37,6 +37,7 @@ yarn-error.log*
 # vercel & netlify
 .vercel
 .netlify
+deploy-*.zip
 
 # typescript
 *.tsbuildinfo
