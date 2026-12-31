@@ -9,7 +9,7 @@ export function Projects({ data }: { data: PortfolioData }) {
       <div className="container-page">
         <SectionHeading
           id="work-heading"
-          index="03"
+          index="01"
           eyebrow="Featured Engineering Projects"
           title="Research implementations, commercial platforms, and interactive systems."
           description="Synced hourly with GitHub and paired with problem statements, system architecture topologies, personal contributions, and engineering challenges. Select any card for a deep-dive brief and live repository README."

@@ -14,82 +14,82 @@ import {
   MapPin,
   Network,
   Send,
-  ShieldCheck,
   Sparkles,
 } from "lucide-react";
 import { education, profile } from "@/data/profile";
-import { iccitCount, publications } from "@/data/publications";
+import { publications } from "@/data/publications";
 import { useChat } from "@/components/chatbot/ChatProvider";
 import type { GitHubStats } from "@/types";
 import { cn } from "@/lib/utils";
 
-interface VerificationTrack {
-  id: "provenance" | "consensus" | "retrieval";
+interface FocusTrack {
+  id: "fullstack" | "blockchain" | "ai";
   label: string;
-  paperRef: string;
-  statusNote: string;
+  systemRef: string;
+  domainNote: string;
   pipeline: [string, string, string];
-  guarantee: string;
+  summary: string;
   metric: string;
 }
 
-const verificationTracks: VerificationTrack[] = [
+const focusTracks: FocusTrack[] = [
   {
-    id: "provenance",
-    label: "Media Provenance",
-    paperRef: "TrustStream-Fabric · IEEE ICCIT 2026",
-    statusNote: "Accepted",
-    pipeline: ["HLS Segment Stream", "SHA-256 Chain + C2PA", "Fabric + Sepolia Proof"],
-    guarantee: "Detects frame-level insertion, stripping, or replay during live news playback without a single trusted broadcaster.",
-    metric: "Real-time per-segment verification",
+    id: "fullstack",
+    label: "Full-Stack Systems",
+    systemRef: "VintBD · MS SUMA TRADERS · TrackBangla",
+    domainNote: "Production Web & Mobile",
+    pipeline: ["Next.js + TypeScript", "Prisma + PostgreSQL", "Auth, Payments & Admin"],
+    summary:
+      "End-to-end commercial web and Flutter mobile applications featuring variant-level inventory, role-based admin dashboards, and real-time cloud sync.",
+    metric: "Shipped client & commercial platforms",
   },
   {
-    id: "consensus",
-    label: "Cross-Chain Trust",
-    paperRef: "CCRM · IEEE ICCIT 2026",
-    statusNote: "Conditionally Accepted",
-    pipeline: ["50-Chain Mesh", "Sparse Merkle Accumulator", "m-of-k Gossip Checkpoint"],
-    guarantee: "Replaces O(N²) pairwise bridges with staleness-bounded O(N log N) gossip across Hyperledger Besu & Go-Ethereum.",
-    metric: "74.9% lower message overhead",
+    id: "blockchain",
+    label: "Distributed Trust",
+    systemRef: "TrustStream · CCRM · SentinelVeil",
+    domainNote: "Protocols & Provenance",
+    pipeline: ["SHA-256 + C2PA", "Sparse Merkle + Gossip", "Fabric · Besu · EVM"],
+    summary:
+      "Cryptographic media provenance for live HLS streams and staleness-bounded cross-chain credential revocation without single-operator bottlenecks.",
+    metric: "74.9% lower cross-chain gossip overhead",
   },
   {
-    id: "retrieval",
-    label: "Grounded AI & Agents",
-    paperRef: "Bengali RAG (ICCIT '26) & TRIAGE",
-    statusNote: "Empirical Audit",
-    pipeline: ["33,961 Corpus Chunks", "BM25 + Dense + RRF", "mDeBERTa Citation Audit"],
-    guarantee: "Measures whether cited passages genuinely entail generated claims and bounds multi-turn clinical agent format failures.",
+    id: "ai",
+    label: "Applied AI & RAG",
+    systemRef: "InsightDocs AI · Bengali RAG · TRIAGE",
+    domainNote: "Retrieval & Agents",
+    pipeline: ["BM25 + Dense + RRF", "Cross-Encoder Rerank", "Citation & Agent Audit"],
+    summary:
+      "Document-grounded local LLM assistants, cross-lingual retrieval pipelines, NLI citation verification, and grammar-constrained clinical agent evaluation.",
     metric: "Recall@20 0.20 → 0.62 · 0% format errors",
   },
 ];
 
 export function Hero({ stats }: { stats: GitHubStats }) {
-  const [activeTrackId, setActiveTrackId] = useState<VerificationTrack["id"]>("provenance");
+  const [activeTrackId, setActiveTrackId] = useState<FocusTrack["id"]>("fullstack");
   const [quickPrompt, setQuickPrompt] = useState("");
   const { openWith } = useChat();
 
-  const activeTrack = verificationTracks.find((t) => t.id === activeTrackId) ?? verificationTracks[0];
+  const activeTrack = focusTracks.find((t) => t.id === activeTrackId) ?? focusTracks[0];
 
   function handleQuickAsk(e: FormEvent) {
     e.preventDefault();
     const trimmed = quickPrompt.trim();
-    openWith(trimmed || "Tell me about Nahid's research and IEEE ICCIT 2026 papers");
+    openWith(trimmed || "Tell me about Nahid's key software projects and research");
     setQuickPrompt("");
   }
 
   return (
-    <section id="top" className="relative overflow-hidden pt-8 pb-16 md:pt-14 md:pb-24">
-      {/* Subtle architectural grid backdrop */}
+    <section id="top" className="relative overflow-hidden pt-8 pb-16 md:pt-12 md:pb-24">
       <div
         aria-hidden
-        className="grid-lines pointer-events-none absolute inset-x-0 top-0 h-[520px] mask-[linear-gradient(to_bottom,black_25%,transparent_100%)] opacity-75"
+        className="grid-lines pointer-events-none absolute inset-x-0 top-0 h-[520px] mask-[linear-gradient(to_bottom,black_25%,transparent_100%)] opacity-70"
       />
 
       <div className="container-page relative">
         <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left Column: Identity, Headline, Credentials & Primary CTAs */}
-          <div className="lg:col-span-7">
-            {/* Top Status & Location Bar */}
+          {/* Left Column: Identity, Headline, Summary & CTAs */}
+          <div className="lg:col-span-7 lg:pt-2">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-xs font-medium text-ink shadow-2xs">
                 <span className="size-2 rounded-full bg-signal animate-pulse-dot" aria-hidden />
@@ -101,7 +101,6 @@ export function Hero({ stats }: { stats: GitHubStats }) {
               </span>
             </div>
 
-            {/* Explicit Name & Academic Affiliation */}
             <div className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <p className="font-display text-lg font-bold tracking-tight text-ink sm:text-xl">
                 {profile.name}
@@ -110,12 +109,11 @@ export function Hero({ stats }: { stats: GitHubStats }) {
                 /
               </span>
               <p className="font-mono text-xs text-signal-ink">
-                {profile.roleBadge} · {education.schoolShort}
+                {profile.roleBadge}
               </p>
             </div>
 
-            {/* Primary Headline (H1 includes full name for search engines & screen readers) */}
-            <h1 className="mt-3 font-display text-3xl font-bold leading-[1.1] tracking-tight text-ink text-balance sm:text-4xl md:text-[2.85rem]">
+            <h1 className="mt-3 font-display text-3xl font-bold leading-[1.1] tracking-tight text-ink text-balance sm:text-4xl md:text-[2.8rem]">
               <span className="sr-only">{profile.name} — </span>
               {profile.heroHeadline}
             </h1>
@@ -124,55 +122,55 @@ export function Hero({ stats }: { stats: GitHubStats }) {
               {profile.heroDescription}
             </p>
 
-            {/* Key Evidence Strip */}
+            {/* Balanced Engineering + Research Key Evidence Strip */}
             <dl className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3">
               <div className="rounded-xl border border-line bg-surface p-3.5 shadow-2xs">
-                <dt className="font-mono text-[10px] uppercase tracking-[0.13em] text-muted">
-                  IEEE ICCIT 2026
-                </dt>
-                <dd className="mt-1 font-mono text-xl font-bold tabular-nums text-ink">
-                  {iccitCount} Papers
-                </dd>
-                <dd className="mt-0.5 text-[11px] text-muted">First author on all three</dd>
-              </div>
-
-              <div className="rounded-xl border border-line bg-surface p-3.5 shadow-2xs">
-                <dt className="font-mono text-[10px] uppercase tracking-[0.13em] text-muted">
-                  Research Portfolio
-                </dt>
-                <dd className="mt-1 font-mono text-xl font-bold tabular-nums text-ink">
-                  {publications.length} Works
-                </dd>
-                <dd className="mt-0.5 text-[11px] text-muted">Provenance, Consensus &amp; RAG</dd>
-              </div>
-
-              <div className="col-span-2 rounded-xl border border-line bg-surface p-3.5 shadow-2xs sm:col-span-1">
                 <dt className="font-mono text-[10px] uppercase tracking-[0.13em] text-muted">
                   Open Engineering
                 </dt>
                 <dd className="mt-1 font-mono text-xl font-bold tabular-nums text-ink">
                   {stats.totalRepos} Repos
                 </dd>
-                <dd className="mt-0.5 text-[11px] text-muted">B.Sc. CSE · {education.schoolShort}</dd>
+                <dd className="mt-0.5 text-[11px] text-muted">Web, Mobile, Ledger &amp; ML</dd>
+              </div>
+
+              <div className="rounded-xl border border-line bg-surface p-3.5 shadow-2xs">
+                <dt className="font-mono text-[10px] uppercase tracking-[0.13em] text-muted">
+                  Research Output
+                </dt>
+                <dd className="mt-1 font-mono text-xl font-bold tabular-nums text-ink">
+                  {publications.length} Papers
+                </dd>
+                <dd className="mt-0.5 text-[11px] text-muted">Peer-reviewed &amp; active works</dd>
+              </div>
+
+              <div className="col-span-2 rounded-xl border border-line bg-surface p-3.5 shadow-2xs sm:col-span-1">
+                <dt className="font-mono text-[10px] uppercase tracking-[0.13em] text-muted">
+                  Academic Base
+                </dt>
+                <dd className="mt-1 font-mono text-xl font-bold tabular-nums text-ink">
+                  B.Sc. CSE
+                </dd>
+                <dd className="mt-0.5 text-[11px] text-muted">{education.schoolShort}, Dhaka</dd>
               </div>
             </dl>
 
             {/* Primary & Secondary CTAs */}
             <div className="mt-7 flex flex-wrap items-center gap-2.5">
               <a
-                href="#research"
+                href="#work"
                 className="inline-flex h-10 items-center gap-2 rounded-full bg-ink px-5 text-xs font-semibold text-bg transition-opacity hover:opacity-90"
               >
-                <BookOpen className="size-3.5" aria-hidden />
-                <span>Explore Research</span>
+                <span>View Projects</span>
+                <ArrowDownRight className="size-3.5" aria-hidden />
               </a>
 
               <a
-                href="#work"
+                href="#research"
                 className="inline-flex h-10 items-center gap-2 rounded-full border border-line-strong bg-surface px-4.5 text-xs font-semibold text-ink transition-colors hover:bg-subtle"
               >
-                <span>View Projects</span>
-                <ArrowDownRight className="size-3.5 text-muted" aria-hidden />
+                <BookOpen className="size-3.5 text-signal-ink" aria-hidden />
+                <span>Explore Research</span>
               </a>
 
               <a
@@ -186,7 +184,7 @@ export function Hero({ stats }: { stats: GitHubStats }) {
               </a>
             </div>
 
-            {/* Direct Academic & Engineering Profile Links */}
+            {/* Direct Profile Links */}
             <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line pt-4 text-xs">
               <a
                 href={profile.github}
@@ -218,63 +216,61 @@ export function Hero({ stats }: { stats: GitHubStats }) {
             </div>
           </div>
 
-          {/* Right Column: Portrait Card + Interactive Verifiable Systems Explorer */}
+          {/* Right Column: Studio Portrait Showcase + Interactive Domain Explorer */}
           <aside
-            aria-label="Researcher profile and interactive verification architecture"
+            aria-label="Portrait and engineering architecture overview"
             className="lg:col-span-5"
           >
-            <div className="rounded-2xl border border-line bg-surface p-5 shadow-panel sm:p-6">
-              {/* Researcher Identity & Portrait Header */}
-              <div className="flex items-center gap-4 border-b border-line pb-5">
-                <div className="relative size-20 shrink-0 overflow-hidden rounded-2xl border border-line-strong bg-subtle shadow-2xs sm:size-22">
-                  <Image
-                    src={profile.photo.src}
-                    alt={profile.photo.alt}
-                    fill
-                    preload
-                    sizes="88px"
-                    className="object-cover"
-                  />
+            <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-panel">
+              {/* Top Portrait Stage */}
+              <div className="grid-lines relative flex flex-col justify-between overflow-hidden border-b border-line bg-linear-to-b from-subtle/95 via-subtle/55 to-surface px-5 pt-5 sm:px-6">
+                <div className="relative z-10 flex items-start justify-between gap-3">
+                  <div>
+                    <span className="inline-block rounded-md border border-line bg-surface/90 px-2 py-0.5 font-mono text-[10px] font-medium text-signal-ink backdrop-blur-xs">
+                      {education.schoolShort} · CSE
+                    </span>
+                    <h2 className="mt-1.5 font-display text-lg font-bold leading-tight text-ink">
+                      {profile.name}
+                    </h2>
+                    <p className="text-xs text-muted">Software Engineer &amp; Researcher</p>
+                  </div>
                 </div>
 
-                <div className="min-w-0 flex-1">
-                  <div className="inline-flex items-center gap-1.5 rounded-md bg-signal-soft px-2 py-0.5 font-mono text-[10px] font-medium text-signal-ink">
-                    <ShieldCheck className="size-3" aria-hidden />
-                    <span>Verifiable Systems Research</span>
-                  </div>
-                  <h2 className="mt-1.5 truncate font-display text-lg font-bold text-ink">
-                    {profile.name}
-                  </h2>
-                  <p className="text-xs text-muted">{education.degree}</p>
-                  <p className="mt-0.5 font-mono text-[11px] text-muted">
-                    {education.schoolShort}, Dhaka · Thesis:{" "}
-                    <span className="font-semibold text-ink">{education.thesis.name}</span>
-                  </p>
+                {/* Crisp Transparent Portrait Cutout */}
+                <div className="relative mx-auto mt-1 h-64 w-full max-w-[260px] sm:h-72 sm:max-w-[285px]">
+                  <Image
+                    src={profile.cutout.src}
+                    alt={profile.cutout.alt}
+                    width={profile.cutout.width}
+                    height={profile.cutout.height}
+                    preload
+                    sizes="(min-width: 1024px) 285px, 260px"
+                    className="h-full w-full object-contain object-bottom drop-shadow-[0_14px_24px_rgba(0,0,0,0.14)]"
+                  />
                 </div>
               </div>
 
-              {/* Interactive Verification Architecture Widget */}
-              <div className="mt-4">
+              {/* Interactive Engineering & Systems Focus Switcher */}
+              <div className="p-5 sm:p-6">
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.13em] text-muted">
                     <Network className="size-3.5 text-signal-ink" aria-hidden />
-                    <span>Interactive Verification Architecture</span>
+                    <span>Core Engineering &amp; Research Domains</span>
                   </span>
                   <a
-                    href="#research-map"
+                    href="#work"
                     className="font-mono text-[10px] font-medium text-signal-ink hover:underline"
                   >
-                    Full map ↓
+                    All work ↓
                   </a>
                 </div>
 
-                {/* Track Switcher */}
                 <div
                   role="tablist"
-                  aria-label="Inspect verification architecture layers"
+                  aria-label="Inspect engineering and research focus areas"
                   className="mt-2.5 grid grid-cols-3 gap-1 rounded-xl border border-line bg-subtle/75 p-1"
                 >
-                  {verificationTracks.map((track) => {
+                  {focusTracks.map((track) => {
                     const selected = track.id === activeTrackId;
                     return (
                       <button
@@ -290,7 +286,7 @@ export function Hero({ stats }: { stats: GitHubStats }) {
                       >
                         {selected && (
                           <m.span
-                            layoutId="hero-verification-tab"
+                            layoutId="hero-focus-tab"
                             transition={{ type: "spring", stiffness: 460, damping: 34 }}
                             className="absolute inset-0 rounded-lg border border-line bg-surface shadow-2xs"
                           />
@@ -312,22 +308,21 @@ export function Hero({ stats }: { stats: GitHubStats }) {
                   >
                     <div className="flex flex-wrap items-center justify-between gap-1.5">
                       <span className="font-mono text-[11px] font-semibold text-ink">
-                        {activeTrack.paperRef}
+                        {activeTrack.systemRef}
                       </span>
                       <span className="rounded-full bg-signal-soft px-2 py-0.5 font-mono text-[10px] font-medium text-signal-ink">
-                        {activeTrack.statusNote}
+                        {activeTrack.domainNote}
                       </span>
                     </div>
 
-                    {/* 3-Node Verification Pipeline */}
                     <ol
-                      aria-label={`${activeTrack.label} verification pipeline`}
-                      className="mt-3 grid grid-cols-3 gap-1.5"
+                      aria-label={`${activeTrack.label} stack architecture`}
+                      className="mt-2.5 grid grid-cols-3 gap-1.5"
                     >
                       {activeTrack.pipeline.map((step, index) => (
                         <li
                           key={step}
-                          className="relative rounded-lg border border-line bg-surface px-2.5 py-2"
+                          className="rounded-lg border border-line bg-surface px-2.5 py-2"
                         >
                           <div className="font-mono text-[9px] uppercase tracking-wider text-signal-ink">
                             0{index + 1}
@@ -339,66 +334,66 @@ export function Hero({ stats }: { stats: GitHubStats }) {
                       ))}
                     </ol>
 
-                    <p className="mt-3 text-xs leading-relaxed text-muted">
-                      {activeTrack.guarantee}
+                    <p className="mt-2.5 text-xs leading-relaxed text-muted">
+                      {activeTrack.summary}
                     </p>
 
-                    <div className="mt-2.5 inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-ink">
+                    <div className="mt-2 inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-ink">
                       <CheckCircle2 className="size-3.5 text-signal-ink" aria-hidden />
                       <span>{activeTrack.metric}</span>
                     </div>
                   </m.div>
                 </AnimatePresence>
-              </div>
 
-              {/* Embedded Research Assistant Quick Prompt */}
-              <form onSubmit={handleQuickAsk} className="mt-4 border-t border-line pt-4">
-                <label
-                  htmlFor="hero-ai-input"
-                  className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.12em] text-muted"
-                >
-                  <span className="inline-flex items-center gap-1.5">
-                    <Sparkles className="size-3 text-signal-ink" aria-hidden />
-                    <span>Ask Research Assistant</span>
-                  </span>
-                  <span>EN · বাংলা · Banglish</span>
-                </label>
-                <div className="mt-1.5 flex items-center gap-2 rounded-xl border border-line bg-bg p-1.5 focus-within:border-signal">
-                  <input
-                    id="hero-ai-input"
-                    type="text"
-                    value={quickPrompt}
-                    onChange={(e) => setQuickPrompt(e.target.value)}
-                    maxLength={200}
-                    placeholder="Explain TrustStream, Bengali RAG, or MSc availability..."
-                    className="w-full bg-transparent px-2 text-xs text-ink placeholder:text-muted focus:outline-none"
-                  />
-                  <button
-                    type="submit"
-                    aria-label="Ask AI research assistant"
-                    className="inline-flex size-7 shrink-0 items-center justify-center rounded-lg bg-ink text-bg transition-opacity hover:opacity-90"
+                {/* Quick Portfolio AI Prompt */}
+                <form onSubmit={handleQuickAsk} className="mt-4 border-t border-line pt-3.5">
+                  <label
+                    htmlFor="hero-ai-input"
+                    className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.12em] text-muted"
                   >
-                    <Send className="size-3.5" aria-hidden />
-                  </button>
-                </div>
-                <div className="mt-2 flex flex-wrap gap-1.5">
-                  {[
-                    "Explain TrustStream",
-                    "Contribution to Bengali RAG",
-                    "Research collaboration",
-                  ].map((chip) => (
+                    <span className="inline-flex items-center gap-1.5">
+                      <Sparkles className="size-3 text-signal-ink" aria-hidden />
+                      <span>Ask Portfolio Assistant</span>
+                    </span>
+                    <span>EN · বাংলা · Banglish</span>
+                  </label>
+                  <div className="mt-1.5 flex items-center gap-2 rounded-xl border border-line bg-bg p-1.5 focus-within:border-signal">
+                    <input
+                      id="hero-ai-input"
+                      type="text"
+                      value={quickPrompt}
+                      onChange={(e) => setQuickPrompt(e.target.value)}
+                      maxLength={200}
+                      placeholder="Ask about projects, tech stack, or research..."
+                      className="w-full bg-transparent px-2 text-xs text-ink placeholder:text-muted focus:outline-none"
+                    />
                     <button
-                      key={chip}
-                      type="button"
-                      onClick={() => openWith(chip)}
-                      className="inline-flex items-center gap-1 rounded-md border border-line bg-subtle/60 px-2 py-0.5 font-mono text-[10px] text-muted transition-colors hover:border-line-strong hover:text-ink"
+                      type="submit"
+                      aria-label="Ask AI portfolio assistant"
+                      className="inline-flex size-7 shrink-0 items-center justify-center rounded-lg bg-ink text-bg transition-opacity hover:opacity-90"
                     >
-                      <Layers className="size-2.5 text-signal-ink" aria-hidden />
-                      <span>{chip}</span>
+                      <Send className="size-3.5" aria-hidden />
                     </button>
-                  ))}
-                </div>
-              </form>
+                  </div>
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {[
+                      "Featured projects",
+                      "Tech stack",
+                      "Research overview",
+                    ].map((chip) => (
+                      <button
+                        key={chip}
+                        type="button"
+                        onClick={() => openWith(`Tell me about Nahid's ${chip.toLowerCase()}`)}
+                        className="inline-flex items-center gap-1 rounded-md border border-line bg-subtle/60 px-2 py-0.5 font-mono text-[10px] text-muted transition-colors hover:border-line-strong hover:text-ink"
+                      >
+                        <Layers className="size-2.5 text-signal-ink" aria-hidden />
+                        <span>{chip}</span>
+                      </button>
+                    ))}
+                  </div>
+                </form>
+              </div>
             </div>
           </aside>
         </div>

@@ -53,7 +53,7 @@ const mapNodes: MapNode[] = [
     linkedWorks: [
       {
         name: "TrustStream-Fabric",
-        role: "IEEE ICCIT 2026 · Accepted",
+        role: "Peer-Reviewed · Accepted",
         metric: "Fabric consortium + Ethereum Sepolia",
         anchor: "#paper-truststream-fabric",
       },
@@ -85,7 +85,7 @@ const mapNodes: MapNode[] = [
     linkedWorks: [
       {
         name: "TrustStream-Fabric",
-        role: "IEEE ICCIT 2026 · Accepted",
+        role: "Peer-Reviewed · Accepted",
         metric: "Per-segment SHA-256 + C2PA",
         anchor: "#paper-truststream-fabric",
       },
@@ -122,7 +122,7 @@ const mapNodes: MapNode[] = [
     linkedWorks: [
       {
         name: "CCRM",
-        role: "IEEE ICCIT 2026 · Conditionally Accepted",
+        role: "Peer-Reviewed · Conditionally Accepted",
         metric: "74.9% lower message overhead at 50 chains",
         anchor: "#paper-ccrm",
       },
@@ -147,7 +147,7 @@ const mapNodes: MapNode[] = [
     linkedWorks: [
       {
         name: "Provenance-Oriented Bengali RAG",
-        role: "IEEE ICCIT 2026 · Accepted",
+        role: "Peer-Reviewed · Accepted",
         metric: "Recall@20 lifted from 0.20 to 0.62",
         anchor: "#paper-bengali-rag",
       },
@@ -178,7 +178,7 @@ const mapNodes: MapNode[] = [
     linkedWorks: [
       {
         name: "Provenance-Oriented Bengali RAG",
-        role: "IEEE ICCIT 2026 · Accepted",
+        role: "Peer-Reviewed · Accepted",
         metric: "98% source-tagged vs 19% truly supported",
         anchor: "#paper-bengali-rag",
       },
@@ -204,8 +204,8 @@ export function ResearchMap() {
       <div className="container-page">
         <SectionHeading
           id="research-map-heading"
-          index="02"
-          eyebrow="Research Architecture Map"
+          index="03"
+          eyebrow="Systems & Research Architecture Map"
           title="One unifying thesis: independent verification without blind trust."
           description="Explore how Nahid's research connects cryptographic ledger consensus and physical media provenance with distributed revocation, cross-lingual retrieval, and empirical verification of AI citations and agent trajectories."
         />

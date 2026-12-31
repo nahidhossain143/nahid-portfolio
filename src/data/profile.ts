@@ -10,11 +10,11 @@ export const profile = {
   name: "Md Nahid Hossain",
   shortName: "Nahid",
   monogram: "NH.",
-  roleBadge: "Computer Science Researcher & Systems Engineer",
-  heroHeadline: "Building Verifiable Systems at the Intersection of Blockchain, AI & Distributed Computing.",
+  roleBadge: "Software Engineer & Computer Science Researcher",
+  heroHeadline: "Building Verifiable Systems across Full-Stack Software, Applied AI & Distributed Computing.",
   heroDescription:
-    "Computer Science researcher and software engineer exploring trustworthy digital media, decentralized systems, retrieval-augmented generation, and intelligent applications.",
-  tagline: "Computer Science & Engineering Researcher · Blockchain, AI & Full-Stack Systems",
+    "Software engineer and Computer Science researcher building production web applications, cryptographic media provenance protocols, decentralized infrastructure, and grounded retrieval-augmented AI systems.",
+  tagline: "Software Engineer & CS Researcher · Full-Stack, Applied AI & Distributed Systems",
   location: "Dhaka, Bangladesh",
   affiliation: "Department of CSE, Ahsanullah University of Science and Technology (AUST)",
   affiliationShort: "AUST · Dept. of CSE",
@@ -24,25 +24,31 @@ export const profile = {
   github: "https://github.com/nahidhossain143",
   githubUser: "nahidhossain143",
   linkedin: "https://linkedin.com/in/nahid-hossain143",
-  availability: "Open to MSc research supervision, academic collaborations & software/AI/blockchain engineering roles",
-  availabilityShort: "Available for Research Collaboration, MSc Supervision & Engineering Roles",
+  availability: "Open to software engineering, AI/ML & blockchain roles, MSc research supervision, and collaborations",
+  availabilityShort: "Available for Engineering Roles, MSc Supervision & Research Collaboration",
   researchInterests: [
     "Verifiable digital media provenance (C2PA & cryptographic hash chains)",
-    "Blockchain & cross-chain trust infrastructure",
-    "Post-quantum & zero-knowledge secure decentralized systems",
+    "Distributed systems & cross-chain trust infrastructure",
+    "Post-quantum & zero-knowledge secure architectures",
     "Retrieval-augmented generation for low-resource languages",
     "Trajectory-level evaluation of agentic & clinical LLM systems",
   ],
   description:
-    "Md Nahid Hossain is a Computer Science & Engineering researcher at AUST, Dhaka, building verifiable systems across blockchain media provenance, cross-chain credential revocation, Bengali RAG, and full-stack software. First author on three IEEE ICCIT 2026 papers.",
+    "Md Nahid Hossain is a software engineer and Computer Science researcher in Dhaka building full-stack web applications, cryptographic provenance systems, cross-chain protocols, and retrieval-augmented AI platforms.",
   languages: [
     { name: "Bengali", level: "Native" },
     { name: "English", level: "Professional working proficiency" },
     { name: "Hindi", level: "Conversational" },
   ],
+  cutout: {
+    src: "/images/profile-cutout.webp",
+    width: 719,
+    height: 1345,
+    alt: "Portrait of Md Nahid Hossain, Software Engineer and Computer Science Researcher",
+  },
   photo: {
     src: "/images/profile.webp",
-    alt: "Portrait of Md Nahid Hossain, Computer Science researcher and software engineer at AUST",
+    alt: "Headshot portrait of Md Nahid Hossain",
   },
 } as const;
 
@@ -52,14 +58,14 @@ export const education = {
   schoolShort: "AUST",
   city: "Dhaka, Bangladesh",
   period: "Nov 2022 – Present",
-  statusNote: "Final-semester undergraduate researcher",
+  statusNote: "Final-semester undergraduate",
   cgpa: "3.256",
   cgpaScale: "4.00",
   cgpaNote: "verified through 7th semester",
   thesis: {
     name: "TrustStream",
     title: "Consortium-Endorsed Provenance and Segment Integrity for C2PA-Aligned Live News Streaming",
-    venueNote: "Accepted at IEEE ICCIT 2026 (First Author)",
+    venueNote: "Peer-Reviewed Conference Paper · Accepted",
   },
   coursework: [
     "Data Structures & Algorithms",
@@ -89,27 +95,27 @@ export interface AcademicTimelineItem {
 
 export const academicTimeline: AcademicTimelineItem[] = [
   {
-    period: "2026",
-    title: "First Author on Three IEEE ICCIT 2026 Papers & Three Active Manuscripts",
-    organization: "IEEE International Conference on Computer and Information Technology (ICCIT)",
-    detail:
-      "Authored peer-reviewed research on C2PA live-stream provenance (TrustStream-Fabric), cross-chain credential revocation gossip (CCRM), and citation-audited Bengali RAG, alongside active submissions on clinical LLM agent evaluation (TRIAGE), post-quantum surveillance (SentinelVeil), and sensor-fused provenance (CPC).",
-    category: "research",
-  },
-  {
     period: "2025 – 2026",
-    title: "Undergraduate Thesis Lead — TrustStream Media Provenance",
-    organization: "Department of CSE, AUST",
+    title: "First-Author Research in Distributed Trust, Media Provenance & Applied AI",
+    organization: "Department of Computer Science & Engineering, AUST",
     detail:
-      "Led a three-member thesis team architecting real-time SHA-256 HLS segment chaining, C2PA-aligned manifests, multi-organization Hyperledger Fabric endorsement, and Ethereum Sepolia public verification.",
+      "Authored peer-reviewed conference papers and active manuscripts spanning C2PA live-stream provenance (TrustStream), cross-chain credential revocation (CCRM), cross-lingual Bengali RAG citation auditing, clinical LLM agent evaluation (TRIAGE), and post-quantum surveillance (SentinelVeil).",
     category: "research",
   },
   {
     period: "2024 – 2026",
-    title: "Executive Leadership, Project Showcase Honors & Full-Stack Systems",
+    title: "Full-Stack, Mobile & Applied AI Engineering",
+    organization: "Commercial & Open-Source Software Systems",
+    detail:
+      "Architected and delivered typed e-commerce and wholesale platforms (VintBD, MS SUMA TRADERS), local document-grounded RAG tools (InsightDocs AI), explainable ML dashboards (SecureEther), and cross-platform Flutter apps (TrackBangla).",
+    category: "engineering",
+  },
+  {
+    period: "2024 – 2025",
+    title: "Club Executive Leadership & Project Showcase Honors",
     organization: "AUST Programming Club & AUST CSE Carnival",
     detail:
-      "Earned 1st Runner-up in the AUST CSE Carnival Project Showcase, served as Executive Member of the AUST Programming Club, and engineered production web/mobile applications (VintBD, MS SUMA TRADERS, TrackBangla).",
+      "Earned 1st Runner-up in the AUST CSE Carnival Project Showcase and served as an Executive Member of the AUST Programming Club organizing technical initiatives and contests.",
     category: "leadership",
   },
   {
@@ -125,7 +131,7 @@ export const academicTimeline: AcademicTimelineItem[] = [
     title: "Higher Secondary Certificate (HSC) in Science — GPA 5.00 / 5.00",
     organization: "Abdul Kadir Mulla City College, Narsingdi",
     detail:
-      "Graduated with maximum distinction (5.00/5.00) in the Science concentration prior to matriculating into Computer Science & Engineering at AUST.",
+      "Completed higher secondary education with maximum distinction (5.00/5.00) in the Science stream.",
     category: "education",
   },
 ];
@@ -138,14 +144,14 @@ export interface Achievement {
 
 export const achievements: Achievement[] = [
   {
-    title: "First Author · 3 IEEE ICCIT 2026 Conference Papers",
-    context: "Verifiable Media Provenance, Cross-Chain Revocation & Bengali RAG",
-    kind: "research",
-  },
-  {
     title: "1st Runner-up, Project Showcase",
     context: "AUST CSE Carnival",
     kind: "award",
+  },
+  {
+    title: "First Author · Peer-Reviewed Systems & AI Papers",
+    context: "Media Provenance, Cross-Chain Protocols & Grounded Retrieval",
+    kind: "research",
   },
   {
     title: "Executive Member",
@@ -176,22 +182,22 @@ export interface ResumeLink {
 
 export const resumes: ResumeLink[] = [
   {
-    id: "academic",
-    label: "Academic Research CV",
-    shortLabel: "Academic CV",
-    file: "Md_Nahid_Hossain_General.pdf",
-    focus: "Publications, manuscripts, thesis, CGPA & research methodology",
-    audience: "For MSc supervisors, labs & scholarship committees",
-    highlights: ["IEEE ICCIT 2026 papers", "Research summary", "AUST coursework & thesis"],
-  },
-  {
     id: "general-swe",
     label: "General Software Engineering CV",
     shortLabel: "General SWE CV",
     file: "FullStack.pdf",
     focus: "Next.js, TypeScript, Node.js, PostgreSQL, Prisma & system delivery",
-    audience: "For full-stack & software engineering recruiters",
-    highlights: ["VintBD & client storefronts", "Cross-platform Flutter", "REST APIs & databases"],
+    audience: "For software & full-stack engineering roles",
+    highlights: ["VintBD & client platforms", "Cross-platform Flutter", "REST APIs & databases"],
+  },
+  {
+    id: "academic",
+    label: "Academic Research CV",
+    shortLabel: "Academic CV",
+    file: "Md_Nahid_Hossain_General.pdf",
+    focus: "Publications, manuscripts, thesis, coursework & research methodology",
+    audience: "For MSc supervisors, labs & scholarship committees",
+    highlights: ["Peer-reviewed papers", "Undergraduate thesis", "AUST academic record"],
   },
   {
     id: "blockchain",
@@ -200,7 +206,7 @@ export const resumes: ResumeLink[] = [
     file: "Blockchain.pdf",
     focus: "Hyperledger Fabric, Besu, Go-Ethereum, C2PA, PQC & zk-SNARKs",
     audience: "For protocol, Web3 & security engineering teams",
-    highlights: ["TrustStream-Fabric", "CCRM 50-chain gossip", "SentinelVeil & CPC"],
+    highlights: ["TrustStream provenance", "CCRM 50-chain gossip", "SentinelVeil & CPC"],
   },
   {
     id: "ai-ml",
@@ -214,9 +220,9 @@ export const resumes: ResumeLink[] = [
 ];
 
 export const navLinks = [
-  { label: "Research", href: "#research" },
-  { label: "Research Map", href: "#research-map" },
   { label: "Projects", href: "#work" },
+  { label: "Research", href: "#research" },
+  { label: "Architecture Map", href: "#research-map" },
   { label: "Skills", href: "#stack" },
   { label: "Academic & CVs", href: "#about" },
   { label: "Contact", href: "#contact" },

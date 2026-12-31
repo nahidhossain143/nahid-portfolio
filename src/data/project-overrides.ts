@@ -20,14 +20,14 @@ export const projectOverrides: ProjectOverride[] = [
     architecture:
       "Live HLS segmenter -> sequential SHA-256 hash chain + C2PA manifest builder -> multi-org Hyperledger Fabric endorsement -> Neon PostgreSQL metadata index + Ethereum Sepolia public verification anchor.",
     contribution:
-      "Undergraduate thesis lead & first author (IEEE ICCIT 2026 Accepted). Designed the segment hash-chaining protocol, C2PA manifest pipeline, Fabric chaincode workflow, and Sepolia verification anchor.",
+      "Lead architect & first author. Designed the segment hash-chaining protocol, C2PA manifest pipeline, Fabric chaincode workflow, and Sepolia verification anchor.",
     challenges: [
       "Maintaining real-time HLS playback latency while computing chained SHA-256 digests and C2PA manifests on every segment.",
       "Coordinating permissioned multi-organization Fabric endorsement alongside public Ethereum Sepolia checkpoint verification.",
     ],
     blueprintNodes: ["HLS + SHA-256", "C2PA Manifest", "Fabric + Sepolia"],
     domain: "blockchain",
-    metrics: ["IEEE ICCIT 2026 · Accepted", "Per-segment SHA-256 chain", "Fabric + Sepolia"],
+    metrics: ["Per-segment SHA-256 chain", "C2PA manifests", "Fabric + Sepolia"],
     highlights: [
       "Each HLS segment is hashed and linked to the previous one, so a single altered or dropped segment breaks verification during playback.",
       "C2PA-aligned manifests are generated per segment, keeping stream provenance aligned with open media authenticity standards.",
@@ -51,7 +51,7 @@ export const projectOverrides: ProjectOverride[] = [
     architecture:
       "Origin revocation contract -> Sparse Merkle Tree (SMT) accumulator -> m-of-k threshold-signed checkpoint -> O(N log_f N) bounded-fanout gossip mesh across Hyperledger Besu & Go-Ethereum.",
     contribution:
-      "Sole author (IEEE ICCIT 2026 Conditionally Accepted). Formulated the staleness-bounded gossip protocol, implemented SMT accumulators and threshold checkpointing, and ran 50-chain simulations.",
+      "Protocol designer & sole author. Formulated the staleness-bounded gossip protocol, implemented SMT accumulators and threshold checkpointing, and ran 50-chain simulations.",
     challenges: [
       "Bounding maximum revocation view staleness across asynchronous chains without introducing a single trusted relayer.",
       "Keeping membership and non-revocation proofs compact under frequent credential updates across 50 EVM networks.",
@@ -68,7 +68,7 @@ export const projectOverrides: ProjectOverride[] = [
     stack: ["Hyperledger Besu", "Go-Ethereum", "Solidity", "Sparse Merkle Trees", "Threshold Signatures"],
     featuredRank: 2,
     curatedKind: "research",
-    role: "Sole Author · ICCIT 2026",
+    role: "Protocol Designer & Sole Author",
   },
   {
     repo: "bengali-rag",
@@ -83,7 +83,7 @@ export const projectOverrides: ProjectOverride[] = [
     architecture:
       "33,961-chunk Bengali corpus -> BM25 + dual multilingual dense retrievers (E5) -> Reciprocal-Rank Fusion -> Cross-Encoder reranker -> QA/Generation -> mDeBERTa NLI sentence entailment verifier.",
     contribution:
-      "First author (IEEE ICCIT 2026 Accepted). Built the hybrid multi-view retrieval stack, fine-tuned XLM-RoBERTa QA baseline, and sentence-level mDeBERTa citation support evaluator.",
+      "Lead ML engineer & first author. Built the hybrid multi-view retrieval stack, fine-tuned XLM-RoBERTa QA baseline, and sentence-level mDeBERTa citation support evaluator.",
     challenges: [
       "Aligning lexical BM25 signals with cross-lingual dense embeddings across morphologically rich Bengali text.",
       "Distinguishing superficial citation formatting (98% tagged) from genuine textual entailment (19% supported).",
@@ -100,7 +100,7 @@ export const projectOverrides: ProjectOverride[] = [
     stack: ["Python", "BM25", "Multilingual E5", "RRF", "Cross-Encoder", "XLM-RoBERTa", "mDeBERTa"],
     featuredRank: 3,
     curatedKind: "research",
-    role: "First Author · ICCIT 2026",
+    role: "Lead ML & Retrieval Engineer",
   },
   {
     repo: "TRIAGE",

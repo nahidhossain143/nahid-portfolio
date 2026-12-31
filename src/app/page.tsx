@@ -20,9 +20,9 @@ export default async function HomePage() {
       <Navbar />
       <main id="main-content" className="flex-1">
         <Hero stats={data.stats} />
+        <Projects data={data} />
         <Research />
         <ResearchMap />
-        <Projects data={data} />
         <Stack />
         <About />
         <Contact />

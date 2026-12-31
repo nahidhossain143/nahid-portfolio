@@ -69,7 +69,7 @@ export default async function OpenGraphImage() {
                 backgroundColor: "#14B8A6",
               }}
             />
-            First Author · 3 IEEE ICCIT 2026 Papers
+            Software Engineer &amp; CS Researcher
           </div>
         </div>
 
@@ -96,13 +96,13 @@ export default async function OpenGraphImage() {
           }}
         >
           <div style={{ display: "flex", gap: "28px", fontSize: "17px", fontWeight: 600 }}>
-            <span>C2PA Media Provenance</span>
+            <span>Full-Stack Engineering</span>
             <span style={{ color: "#8B8B92" }}>·</span>
-            <span>Cross-Chain Trust</span>
+            <span>Distributed Systems</span>
             <span style={{ color: "#8B8B92" }}>·</span>
-            <span>Bengali RAG &amp; NLI Audit</span>
+            <span>Media Provenance</span>
             <span style={{ color: "#8B8B92" }}>·</span>
-            <span>LLM Agent Evaluation</span>
+            <span>Applied AI &amp; RAG</span>
           </div>
           <div style={{ fontSize: "16px", color: "#0F766E", fontWeight: 700 }}>
             md-nahid-hossain.netlify.app

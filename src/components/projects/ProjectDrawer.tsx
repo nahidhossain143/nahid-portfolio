@@ -447,7 +447,7 @@ export function ProjectDrawer({
                   <div className="rounded-xl border border-line bg-bg p-5 text-xs leading-relaxed text-muted">
                     {project.curatedKind === "private"
                       ? "This commercial full-stack codebase is maintained in a private GitHub repository. Contact Nahid via email for a live architecture walkthrough or code review."
-                      : "This research implementation accompanies an IEEE ICCIT 2026 paper or active manuscript under review. Once the artifact repository is made public on GitHub, this drawer automatically syncs and renders its live README."}
+                      : "This implementation accompanies a peer-reviewed research paper or manuscript under review. Once the public artifact repository is released on GitHub, this drawer automatically syncs and renders its live README."}
                   </div>
                 )}
               </div>

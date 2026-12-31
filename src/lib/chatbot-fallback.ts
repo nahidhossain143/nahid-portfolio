@@ -277,9 +277,9 @@ const intents: Intent[] = [
     ],
     answer: ({ lang }) => {
       if (lang === "bn") {
-        return `নাহিদ **${education.school}**-এ **${education.degree}** অধ্যয়ন করছেন (${education.period}, ${education.statusNote}), যেখানে ৭ম সেমিস্টার পর্যন্ত তাঁর CGPA **${education.cgpa}/${education.cgpaScale}**। তাঁর থিসিস **${education.thesis.name}** IEEE ICCIT 2026-এ Accepted হয়েছে। এর আগে তিনি ${education.hsc.school} থেকে HSC-তে **GPA ${education.hsc.gpa}** অর্জন করেন।`;
+        return `নাহিদ **${education.school}**-এ **${education.degree}** অধ্যয়ন করছেন (${education.period}), যেখানে ৭ম সেমিস্টার পর্যন্ত তাঁর CGPA **${education.cgpa}/${education.cgpaScale}**। এর আগে তিনি ${education.hsc.school} থেকে HSC-তে **GPA ${education.hsc.gpa}** অর্জন করেন।`;
       }
-      return `Nahid is completing his **${education.degree}** at **${education.school}** (${education.period}, ${education.statusNote}) with a verified CGPA of **${education.cgpa}/${education.cgpaScale}** (${education.cgpaNote}). His undergraduate thesis **${education.thesis.name}** is accepted at IEEE ICCIT 2026. Prior to AUST, he earned GPA **${education.hsc.gpa}** in HSC (Science) at ${education.hsc.school}.`;
+      return `Nahid is completing his **${education.degree}** at **${education.school}** (${education.period}) with a verified CGPA of **${education.cgpa}/${education.cgpaScale}** (${education.cgpaNote}). His undergraduate thesis is **${education.thesis.name}**. Prior to AUST, he earned GPA **${education.hsc.gpa}** in HSC (Science) at ${education.hsc.school}.`;
     },
   },
   {
@@ -358,10 +358,10 @@ const intents: Intent[] = [
     keywords: ["hi", "hello", "hey", "salam", "assalamualaikum", "kemon", "হ্যালো", "আসসালামু"],
     answer: ({ lang }) =>
       lang === "bn"
-        ? "হ্যালো! আমি নাহিদের রিসার্চ ও পোর্টফোলিও সহকারী। তাঁর IEEE ICCIT 2026 পেপার, TrustStream, Bengali RAG, প্রজেক্ট বা যোগাযোগ সম্পর্কে যেকোনো প্রশ্ন করুন।"
+        ? "হ্যালো! আমি নাহিদের পোর্টফোলিও সহকারী। তাঁর সফটওয়্যার প্রজেক্ট, টেক স্ট্যাক, গবেষণা বা যোগাযোগ সম্পর্কে যেকোনো প্রশ্ন করুন।"
         : lang === "banglish"
-          ? "Hello! Ami Nahid er Research & Portfolio Assistant. Onar IEEE ICCIT 2026 papers, TrustStream, Bengali RAG, tech stack ba collaboration niye jiggesh korun."
-          : "Hello! I am Nahid's Research & Portfolio Assistant. Ask me about his IEEE ICCIT 2026 papers, TrustStream, Bengali RAG, engineering systems, or availability for research collaboration.",
+          ? "Hello! Ami Nahid er Portfolio Assistant. Onar software projects, tech stack, research ba availability niye jiggesh korun."
+          : "Hello! I am Nahid's Portfolio Assistant. Ask me about his software engineering projects, full-stack & AI tech stack, research papers, or availability.",
   },
 ];
 

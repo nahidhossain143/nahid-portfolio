@@ -78,7 +78,7 @@ export function Navbar() {
             <div className="hidden sm:block">
               <span className="block text-sm font-semibold leading-none text-ink">{profile.name}</span>
               <span className="mt-0.5 block font-mono text-[10px] font-normal tracking-tight text-muted">
-                AUST · CSE Research
+                Software &amp; Systems
               </span>
             </div>
           </a>
@@ -113,7 +113,7 @@ export function Navbar() {
             aria-label="Open Research AI assistant (Command or Control K)"
           >
             <Sparkles className="size-3.5 text-signal-ink" aria-hidden />
-            <span className="hidden xs:inline sm:inline">Research AI</span>
+            <span className="hidden xs:inline sm:inline">Ask AI</span>
             <span className="sm:hidden">AI</span>
             <kbd className="hidden rounded border border-line bg-subtle px-1.5 py-0.5 font-mono text-[10px] text-muted sm:inline-block">
               ⌘K

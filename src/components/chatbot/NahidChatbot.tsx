@@ -9,11 +9,10 @@ import { useChat } from "@/components/chatbot/ChatProvider";
 import { cn } from "@/lib/utils";
 
 const starterQuestions = [
-  "Tell me about Nahid's research",
-  "Explain TrustStream",
-  "What is his contribution to Bengali RAG?",
-  "What are his research interests?",
-  "Is he available for research collaboration?",
+  "What are Nahid's flagship engineering projects?",
+  "What technologies does he use?",
+  "Tell me about TrustStream and Bengali RAG",
+  "Is he available for engineering roles or research?",
 ];
 
 export function NahidChatbot() {
@@ -65,7 +64,7 @@ export function NahidChatbot() {
           >
             <span className="size-2 rounded-full bg-signal animate-pulse-dot" aria-hidden />
             <Sparkles className="size-3.5 text-signal-ink" aria-hidden />
-            <span>Ask Research AI</span>
+            <span>Ask Assistant</span>
             <kbd className="hidden rounded border border-line bg-surface px-1.5 py-0.5 font-mono text-[10px] text-muted sm:inline-block">
               ⌘K
             </kbd>
@@ -104,7 +103,7 @@ export function NahidChatbot() {
                   </span>
                   <div>
                     <div className="flex items-center gap-1.5">
-                      <span className="font-display text-xs font-bold text-ink">Research Assistant</span>
+                      <span className="font-display text-xs font-bold text-ink">Portfolio Assistant</span>
                       <span className="rounded bg-signal-soft px-1.5 py-0.5 font-mono text-[9px] font-medium text-signal-ink">
                         {source === "fallback" ? "VERIFIED KB" : "GEMINI AI"}
                       </span>
@@ -147,7 +146,7 @@ export function NahidChatbot() {
                         <span>English · বাংলা · Banglish</span>
                       </div>
                       <p className="mt-1.5 text-xs leading-relaxed text-ink">
-                        Ask about Md Nahid Hossain&apos;s IEEE ICCIT 2026 publications, active manuscripts, research methodology, GitHub systems, or MSc/engineering availability.
+                        Ask about Md Nahid Hossain&apos;s software engineering projects, full-stack &amp; AI systems, research publications, tech stack, or availability.
                       </p>
                     </div>
 

@@ -247,10 +247,10 @@ export function Research() {
       <div className="container-page">
         <SectionHeading
           id="research-heading"
-          index="01"
+          index="02"
           eyebrow="Research & Publications"
-          title="First-author research in cryptographic provenance, cross-chain protocols, and grounded AI."
-          description="Peer-reviewed conference papers at IEEE ICCIT 2026 and active manuscripts under review.Statuses are strictly verified: Accepted, Conditionally Accepted, and Under Review are explicitly distinguished."
+          title="First-author research in cryptographic provenance, distributed protocols, and grounded AI."
+          description="Peer-reviewed conference papers and active manuscripts under review. Publication statuses—Accepted, Conditionally Accepted, and Under Review—are explicitly distinguished."
         />
 
         {/* Verified Publication Status Summary */}
@@ -258,7 +258,7 @@ export function Research() {
           <div className="callout rounded-2xl border border-line p-4 sm:p-5">
             <div className="flex items-center justify-between">
               <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
-                Accepted · IEEE ICCIT 2026
+                Peer-Reviewed · Accepted
               </span>
               <span className="size-2 rounded-full bg-signal" aria-hidden />
             </div>
@@ -271,13 +271,13 @@ export function Research() {
           <div className="callout rounded-2xl border border-line p-4 sm:p-5">
             <div className="flex items-center justify-between">
               <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
-                Conditionally Accepted · ICCIT 2026
+                Conditionally Accepted
               </span>
               <span className="size-2 rounded-full bg-[#d97706]" aria-hidden />
             </div>
             <div className="mt-2 font-mono text-2xl font-bold tabular-nums text-ink">{conditionalCount}</div>
             <p className="mt-1 text-xs text-muted">
-              CCRM staleness-bounded cross-chain credential revocation gossip
+              CCRM staleness-bounded cross-chain credential revocation protocol
             </p>
           </div>
 
