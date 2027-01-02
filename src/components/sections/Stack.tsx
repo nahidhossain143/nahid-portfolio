@@ -32,12 +32,12 @@ export function Stack() {
                 </span>
                 <div>
                   <h3 className="font-display text-base font-semibold text-ink">Programming Languages</h3>
-                  <p className="font-mono text-[11px] text-muted">
+                  <p className="font-mono text-xs text-muted">
                     Primary research/production languages &amp; systems foundations
                   </p>
                 </div>
               </div>
-              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+              <span className="font-mono text-xs uppercase tracking-[0.08em] text-muted">
                 01 / 05 · Languages
               </span>
             </div>
@@ -50,13 +50,13 @@ export function Stack() {
                 >
                   <div>
                     <div className="font-mono text-xs font-semibold text-ink">{lang.name}</div>
-                    <div className="mt-0.5 text-[11px] text-muted">{lang.context}</div>
+                    <div className="mt-0.5 text-xs text-muted">{lang.context}</div>
                   </div>
                   <span
                     className={
                       lang.tier === "primary"
-                        ? "shrink-0 rounded-full bg-signal-soft px-2 py-0.5 font-mono text-[9.5px] font-medium text-signal-ink"
-                        : "shrink-0 rounded-full border border-line bg-surface px-2 py-0.5 font-mono text-[9.5px] text-muted"
+                        ? "shrink-0 rounded-full bg-signal-soft px-2 py-0.5 font-mono text-xs font-medium text-signal-ink"
+                        : "shrink-0 rounded-full border border-line bg-surface px-2 py-0.5 font-mono text-xs text-muted"
                     }
                   >
                     {lang.tier === "primary" ? "Core" : "Applied"}
@@ -79,7 +79,7 @@ export function Stack() {
                       <span className="inline-flex size-8 items-center justify-center rounded-lg border border-line bg-subtle text-signal-ink">
                         <Icon className="size-4" aria-hidden />
                       </span>
-                      <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+                      <span className="font-mono text-xs uppercase tracking-[0.08em] text-muted">
                         0{idx + 2} / 05
                       </span>
                     </div>
@@ -87,19 +87,19 @@ export function Stack() {
                     <h3 className="mt-3.5 font-display text-base font-semibold text-ink sm:text-lg">
                       {group.title}
                     </h3>
-                    <p className="mt-1 font-mono text-[11px] text-signal-ink">
+                    <p className="mt-1 font-mono text-xs text-signal-ink">
                       Evidence: {group.evidence}
                     </p>
 
                     <div className="mt-4">
-                      <div className="font-mono text-[10px] uppercase tracking-[0.13em] text-muted">
+                      <div className="font-mono text-xs uppercase tracking-[0.08em] text-muted">
                         Core Stack &amp; Methods
                       </div>
                       <div className="mt-2 flex flex-wrap gap-1.5">
                         {group.core.map((skill) => (
                           <span
                             key={skill}
-                            className="rounded-md border border-line bg-subtle px-2.5 py-1 font-mono text-[11px] font-medium text-ink"
+                            className="rounded-md border border-line bg-subtle px-2.5 py-1 font-mono text-xs font-medium text-ink"
                           >
                             {skill}
                           </span>
@@ -110,14 +110,14 @@ export function Stack() {
 
                   {group.supporting.length > 0 && (
                     <div className="mt-5 border-t border-line pt-3.5">
-                      <div className="font-mono text-[10px] uppercase tracking-[0.13em] text-muted">
+                      <div className="font-mono text-xs uppercase tracking-[0.08em] text-muted">
                         Supporting Ecosystem
                       </div>
                       <div className="mt-2 flex flex-wrap gap-1.5">
                         {group.supporting.map((skill) => (
                           <span
                             key={skill}
-                            className="rounded-md border border-line bg-bg px-2 py-0.5 font-mono text-[11px] text-muted"
+                            className="rounded-md border border-line bg-bg px-2 py-0.5 font-mono text-xs text-muted"
                           >
                             {skill}
                           </span>

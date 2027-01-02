@@ -14,7 +14,7 @@ export function GitHubPulse({ stats }: { stats: GitHubStats }) {
             <Activity className="size-3.5 text-signal-ink" aria-hidden />
             <span>GITHUB LIVE PULSE</span>
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 py-0.5 font-mono text-[10px] text-muted">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 py-0.5 font-mono text-xs text-muted">
             <span className="size-1.5 rounded-full bg-signal animate-pulse-dot" aria-hidden />
             {stats.source === "live" ? "Synced via GitHub REST API (1h ISR)" : "Resilient local snapshot"}
           </span>
@@ -68,7 +68,7 @@ export function GitHubPulse({ stats }: { stats: GitHubStats }) {
             ))}
           </div>
 
-          <ul className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 font-mono text-[11px] text-muted">
+          <ul className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 font-mono text-xs text-muted">
             {topLangs.map((lang) => (
               <li key={lang.name} className="inline-flex items-center gap-1.5 tabular-nums">
                 <span

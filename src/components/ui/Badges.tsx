@@ -6,7 +6,7 @@ export function DomainTag({ domain, label, className }: { domain: Domain; label?
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full px-2.5 py-0.5 font-mono text-[11px] font-medium tracking-tight",
+        "inline-flex items-center rounded-full px-2.5 py-0.5 font-mono text-xs font-medium tracking-tight",
         meta.bg,
         meta.text,
         className,
@@ -63,7 +63,7 @@ export function StatusPill({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-mono text-[11px] font-medium ring-1 ring-inset",
+        "inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-mono text-xs font-medium ring-1 ring-inset",
         s.bg,
         s.text,
         s.ring,
@@ -80,7 +80,7 @@ export function MetricPill({ children, className }: { children: React.ReactNode;
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-md border border-line bg-subtle/85 px-2.5 py-0.5 font-mono text-[11px] tabular-nums text-ink",
+        "inline-flex items-center rounded-md border border-line bg-subtle/85 px-2.5 py-0.5 font-mono text-xs tabular-nums text-ink",
         className,
       )}
     >
@@ -105,7 +105,7 @@ export function SectionHeading({
   return (
     <div className="mb-10 grid gap-4 border-t border-line pt-7 md:mb-12 md:grid-cols-12 md:gap-8">
       <div className="md:col-span-3">
-        <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.15em] text-muted">
+        <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.08em] text-muted">
           <span className="inline-flex h-5 items-center rounded border border-line bg-surface px-1.5 tabular-nums font-semibold text-ink">
             {index}
           </span>

@@ -59,7 +59,7 @@ export function ResumeMenu({ className }: { className?: string }) {
             transition={{ type: "spring", stiffness: 450, damping: 32 }}
             className="absolute right-0 top-full z-50 mt-2 w-74 rounded-xl border border-line bg-surface p-1.5 shadow-panel"
           >
-            <div className="px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+            <div className="px-2.5 py-1.5 font-mono text-xs uppercase tracking-[0.08em] text-muted">
               Verified Professional CVs (PDF)
             </div>
             {resumes.map((item) => (
@@ -74,7 +74,7 @@ export function ResumeMenu({ className }: { className?: string }) {
               >
                 <div>
                   <div className="text-xs font-semibold text-ink group-hover:text-signal-ink">{item.label}</div>
-                  <div className="mt-0.5 text-[11px] leading-snug text-muted">{item.focus}</div>
+                  <div className="mt-0.5 text-xs leading-snug text-muted">{item.focus}</div>
                 </div>
                 <Download
                   className="mt-0.5 size-3.5 shrink-0 text-muted transition-transform group-hover:translate-y-0.5 group-hover:text-ink"

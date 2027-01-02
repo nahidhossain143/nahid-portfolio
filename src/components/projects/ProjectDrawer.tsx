@@ -102,7 +102,7 @@ function ReadmeViewer({ owner, repo }: { owner: string; repo: string }) {
 
   return (
     <div className="rounded-xl border border-line bg-bg p-5">
-      <div className="mb-4 flex items-center justify-between border-b border-line pb-2.5 font-mono text-[11px] text-muted">
+      <div className="mb-4 flex items-center justify-between border-b border-line pb-2.5 font-mono text-xs text-muted">
         <span className="inline-flex items-center gap-1.5">
           <BookOpen className="size-3.5 text-signal-ink" aria-hidden />
           <span>
@@ -228,12 +228,12 @@ export function ProjectDrawer({
                 <div className="flex flex-wrap items-center gap-2">
                   <DomainTag domain={project.domain} label={project.categoryLabel} />
                   {project.maturity && (
-                    <span className="rounded-full border border-line bg-surface px-2.5 py-0.5 font-mono text-[10px] font-medium text-ink">
+                    <span className="rounded-full border border-line bg-surface px-2.5 py-0.5 font-mono text-xs font-medium text-ink">
                       {project.maturity}
                     </span>
                   )}
                   {project.curatedKind === "private" && (
-                    <span className="inline-flex items-center gap-1 rounded-full border border-line bg-surface px-2 py-0.5 font-mono text-[10px] text-muted">
+                    <span className="inline-flex items-center gap-1 rounded-full border border-line bg-surface px-2 py-0.5 font-mono text-xs text-muted">
                       <Lock className="size-2.5" aria-hidden />
                       Private Repository
                     </span>
@@ -314,7 +314,7 @@ export function ProjectDrawer({
 
               {/* System Schematic Banner */}
               <div className="dot-matrix rounded-xl border border-line bg-subtle/45 p-4">
-                <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+                <div className="font-mono text-xs uppercase tracking-[0.08em] text-muted">
                   System Pipeline Topology
                 </div>
                 <div className="mt-2.5 flex flex-wrap items-center gap-2">
@@ -333,7 +333,7 @@ export function ProjectDrawer({
 
               {/* Overview & Verified Metrics */}
               <div>
-                <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+                <h3 className="font-mono text-xs uppercase tracking-[0.08em] text-muted">
                   System Overview
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-ink/90">{project.summary}</p>
@@ -352,30 +352,30 @@ export function ProjectDrawer({
                 <div className="grid gap-3.5 sm:grid-cols-2">
                   {project.problem && (
                     <div className="rounded-xl border border-line bg-bg p-4 sm:col-span-2">
-                      <h3 className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+                      <h3 className="font-mono text-xs uppercase tracking-[0.08em] text-muted">
                         Problem Addressed
                       </h3>
-                      <p className="mt-1.5 text-xs leading-relaxed text-ink/90">{project.problem}</p>
+                      <p className="mt-1.5 text-sm leading-relaxed text-ink/90">{project.problem}</p>
                     </div>
                   )}
 
                   {project.architecture && (
                     <div className="rounded-xl border border-line bg-bg p-4">
-                      <div className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+                      <div className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.08em] text-muted">
                         <Cpu className="size-3 text-signal-ink" aria-hidden />
                         <span>Technical Architecture</span>
                       </div>
-                      <p className="mt-1.5 text-xs leading-relaxed text-ink/90">{project.architecture}</p>
+                      <p className="mt-1.5 text-sm leading-relaxed text-ink/90">{project.architecture}</p>
                     </div>
                   )}
 
                   {project.contribution && (
                     <div className="rounded-xl border border-line bg-bg p-4">
-                      <div className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+                      <div className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.08em] text-muted">
                         <Wrench className="size-3 text-signal-ink" aria-hidden />
                         <span>Personal Contribution</span>
                       </div>
-                      <p className="mt-1.5 text-xs leading-relaxed text-ink/90">{project.contribution}</p>
+                      <p className="mt-1.5 text-sm leading-relaxed text-ink/90">{project.contribution}</p>
                     </div>
                   )}
                 </div>
@@ -384,14 +384,14 @@ export function ProjectDrawer({
               {/* Key Engineering Challenges */}
               {project.challenges.length > 0 && (
                 <div>
-                  <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+                  <h3 className="font-mono text-xs uppercase tracking-[0.08em] text-muted">
                     Key Engineering Challenges
                   </h3>
                   <ul className="mt-2.5 space-y-2">
                     {project.challenges.map((challenge) => (
                       <li
                         key={challenge}
-                        className="rounded-xl border border-line bg-bg px-3.5 py-2.5 text-xs leading-relaxed text-ink/90"
+                        className="rounded-xl border border-line bg-bg px-3.5 py-2.5 text-sm leading-relaxed text-ink/90"
                       >
                         {challenge}
                       </li>
@@ -403,7 +403,7 @@ export function ProjectDrawer({
               {/* Key Implementation Results */}
               {project.highlights.length > 0 && (
                 <div>
-                  <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+                  <h3 className="font-mono text-xs uppercase tracking-[0.08em] text-muted">
                     Implementation Highlights &amp; Verified Results
                   </h3>
                   <ul className="mt-2.5 space-y-2">
@@ -420,7 +420,7 @@ export function ProjectDrawer({
               {/* Stack */}
               {project.stack.length > 0 && (
                 <div>
-                  <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+                  <h3 className="font-mono text-xs uppercase tracking-[0.08em] text-muted">
                     Technology Stack
                   </h3>
                   <div className="mt-2 flex flex-wrap gap-1.5">
@@ -438,13 +438,13 @@ export function ProjectDrawer({
 
               {/* Live README or Honest Repository Status */}
               <div>
-                <h3 className="mb-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+                <h3 className="mb-2.5 font-mono text-xs uppercase tracking-[0.08em] text-muted">
                   {project.owner && project.repoName ? "Live Repository README" : "Repository Availability"}
                 </h3>
                 {project.owner && project.repoName ? (
                   <ReadmeViewer key={project.id} owner={project.owner} repo={project.repoName} />
                 ) : (
-                  <div className="rounded-xl border border-line bg-bg p-5 text-xs leading-relaxed text-muted">
+                  <div className="rounded-xl border border-line bg-bg p-5 text-sm leading-relaxed text-muted">
                     {project.curatedKind === "private"
                       ? "This commercial full-stack codebase is maintained in a private GitHub repository. Contact Nahid via email for a live architecture walkthrough or code review."
                       : "This implementation accompanies a peer-reviewed research paper or manuscript under review. Once the public artifact repository is released on GitHub, this drawer automatically syncs and renders its live README."}

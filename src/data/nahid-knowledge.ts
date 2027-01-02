@@ -24,7 +24,7 @@ export function buildKnowledgeBase(): string {
             ? "Research implementation (public release pending)."
             : `GitHub: https://github.com/${o.owner ?? profile.githubUser}/${o.repo}`;
       const demo = o.demoUrl ? ` Live/Demo: ${o.demoUrl}.` : "";
-      return `- ${o.title} (${o.maturity ?? "Project"}): ${o.summary} Stack: ${o.stack.join(", ")}. ${o.contribution ? `Contribution: ${o.contribution} ` : ""}${repo}${demo}`;
+      return `- ${o.title} (${o.maturity ?? "Project"}): ${o.summary} Stack: ${o.stack.join(", ")}. ${o.contribution ? `Contribution: ${o.contribution} ` : ""}${repo}${demo}${o.slug ? ` Case study: ${profile.siteUrl}/projects/${o.slug}.` : ""}${o.limitations ? ` Limits: ${o.limitations.join(" ")}` : ""}`;
     })
     .join("\n");
 

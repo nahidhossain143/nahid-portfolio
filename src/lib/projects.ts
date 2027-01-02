@@ -63,6 +63,9 @@ function fromRepo(repo: RepoData, o: ProjectOverride | undefined): Project {
     curatedKind: null,
     isExternal: repo.owner.toLowerCase() !== profile.githubUser.toLowerCase(),
     role: o?.role ?? null,
+    slug: o?.slug ?? null,
+    publicationId: o?.publicationId ?? null,
+    limitations: o?.limitations ?? [],
   };
 }
 
@@ -97,6 +100,9 @@ function fromOverride(o: ProjectOverride): Project {
     curatedKind: o.curatedKind ?? "research",
     isExternal: false,
     role: o.role ?? null,
+    slug: o.slug ?? null,
+    publicationId: o.publicationId ?? null,
+    limitations: o.limitations ?? [],
   };
 }
 

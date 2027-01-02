@@ -12,7 +12,7 @@ export function Projects({ data }: { data: PortfolioData }) {
           index="01"
           eyebrow="Featured Engineering Projects"
           title="Research implementations, commercial platforms, and interactive systems."
-          description="Synced hourly with GitHub and paired with problem statements, system architecture topologies, personal contributions, and engineering challenges. Select any card for a deep-dive brief and live repository README."
+          description="Six selected projects, each with its own page covering the problem, design, and results. Every other project is under All projects."
         />
 
         <GitHubPulse stats={data.stats} />

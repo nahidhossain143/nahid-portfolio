@@ -170,10 +170,10 @@ const intents: Intent[] = [
     answer: ({ lang }) => {
       const p = pub("bengali-rag");
       if (lang === "bn") {
-        return `**Provenance-Oriented Bengali RAG** (${statusText(p)}) পেপারে নাহিদ প্রথম লেখক হিসেবে ৩৩,৯৬১টি বাংলা চাঙ্কের ওপর হাইব্রিড রিট্রিভার (BM25 + দুটি ডেন্স রিট্রিভার + RRF + ক্রস-এনকোডার রির‍্যাঙ্কিং) তৈরি করেন, যা Recall@20 **0.20 থেকে 0.62**-এ উন্নীত করে। পাশাপাশি mDeBERTa NLI অডিটের মাধ্যমে দেখান যে জেনারেট করা বাক্যের ৯৮%-এ সোর্স ট্যাগ থাকলেও প্রকৃত সমর্থন ছিল মাত্র ১৯%-এ।`;
+        return `**Provenance-Oriented Bengali RAG** (${statusText(p)}) পেপারে নাহিদ প্রথম লেখক হিসেবে ৩৩,৯৬১টি বাংলা চাঙ্কের ওপর হাইব্রিড রিট্রিভার (BM25 + দুটি ডেন্স রিট্রিভার + RRF + ক্রস-এনকোডার রির‍্যাঙ্কিং) তৈরি করেন, যা Recall@20 **0.20 থেকে 0.62**-এ উন্নীত করে। পাশাপাশি mDeBERTa NLI অডিটের মাধ্যমে দেখান যে জেনারেট করা বাক্যের ৯৮%-এ সোর্স ট্যাগ থাকলেও মাত্র ১৯% সাইটেশন সমর্থিত বলে বিবেচিত হয়েছে।`;
       }
       if (lang === "banglish") {
-        return `**Provenance-Oriented Bengali RAG** (${statusText(p)}) paper e First Author hisebe Nahid 33,961ti Bengali chunk er upor hybrid multi-view retriever (BM25 + dual dense + RRF + cross-encoder reranking) design koren, ja Recall@20 **0.20 theke 0.62** e tule ane. Echaraw mDeBERTa NLI audit diye dekhan je 98% sentence e citation tag thakleo ashole 19% truly supported.`;
+        return `**Provenance-Oriented Bengali RAG** (${statusText(p)}) paper e First Author hisebe Nahid 33,961ti Bengali chunk er upor hybrid multi-view retriever (BM25 + dual dense + RRF + cross-encoder reranking) design koren, ja Recall@20 **0.20 theke 0.62** e tule ane. Echaraw mDeBERTa NLI audit diye dekhan je 98% sentence e source tag thakleo matro 19% citation supported chilo.`;
       }
       return `${projectAnswer("bengali-rag")}\n\n**Nahid's contribution:** ${p.authorContribution}\nStatus: **${statusText(p)}**.`;
     },

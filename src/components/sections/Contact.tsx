@@ -74,7 +74,7 @@ export function Contact() {
           <div className="grid gap-8 lg:grid-cols-12">
             {/* Left 7: Structured Opportunity Tracks */}
             <div className="lg:col-span-7">
-              <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+              <div className="font-mono text-xs uppercase tracking-[0.08em] text-muted">
                 Inquiry &amp; Collaboration Tracks
               </div>
               <div className="mt-3 grid gap-3 sm:grid-cols-2">
@@ -97,7 +97,7 @@ export function Contact() {
                       <h3 className="mt-2.5 font-display text-sm font-semibold text-ink group-hover:text-signal-ink">
                         {title}
                       </h3>
-                      <p className="mt-1 text-xs leading-relaxed text-muted">{detail}</p>
+                      <p className="mt-1 text-sm leading-relaxed text-muted">{detail}</p>
                     </div>
                   </a>
                 ))}
@@ -107,7 +107,7 @@ export function Contact() {
             {/* Right 5: Direct Channels & Primary Actions */}
             <div className="flex flex-col justify-between rounded-2xl border border-line bg-bg p-5 sm:p-6 lg:col-span-5">
               <div>
-                <div className="inline-flex items-center gap-2 rounded-full bg-signal-soft px-3 py-1 font-mono text-[10.5px] font-medium text-signal-ink">
+                <div className="inline-flex items-center gap-2 rounded-full bg-signal-soft px-3 py-1 font-mono text-xs font-medium text-signal-ink">
                   <span className="size-2 rounded-full bg-signal animate-pulse-dot" aria-hidden />
                   <span>{profile.location} · Direct Contact</span>
                 </div>
@@ -115,7 +115,7 @@ export function Contact() {
                 <h3 className="mt-4 font-display text-xl font-bold text-ink">
                   Direct Correspondence
                 </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-muted">
+                <p className="mt-1.5 text-sm leading-relaxed text-muted">
                   Email is the fastest way to reach {profile.name} for research manuscripts, MSc supervision discussions, or engineering interviews.
                 </p>
 
@@ -134,7 +134,7 @@ export function Contact() {
                       value={profile.email}
                       toast={`Copied ${profile.email} to clipboard`}
                       label={`Copy email address ${profile.email}`}
-                      className="h-10 w-full justify-center rounded-xl border border-line bg-surface px-3 font-mono text-[11px] font-medium text-ink transition-colors hover:border-line-strong"
+                      className="h-10 w-full justify-center rounded-xl border border-line bg-surface px-3 font-mono text-xs font-medium text-ink transition-colors hover:border-line-strong"
                     >
                       <span>Copy Email</span>
                     </CopyButton>

@@ -113,6 +113,12 @@ export interface ProjectOverride {
    */
   curatedKind?: CuratedKind;
   role?: string;
+  /** Gives the project its own page at /projects/<slug>. */
+  slug?: string;
+  /** Id of the related entry in publications.ts. */
+  publicationId?: string;
+  /** What the work does not cover. State only what the evaluation supports. */
+  limitations?: string[];
 }
 
 export interface Project {
@@ -146,6 +152,9 @@ export interface Project {
   curatedKind: CuratedKind | null;
   isExternal: boolean;
   role: string | null;
+  slug: string | null;
+  publicationId: string | null;
+  limitations: string[];
 }
 
 export interface LanguageShare {

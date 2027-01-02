@@ -52,3 +52,10 @@ export const domainMeta = {
   "ai-ml": { label: "AI / ML", text: "text-amber-ink", bg: "bg-amber-soft" },
   fullstack: { label: "Full-Stack", text: "text-slate-ink", bg: "bg-slate-soft" },
 } as const;
+
+/** Projects ranked up to this number appear in the Featured tab. */
+const FEATURED_LIMIT = 6;
+
+export function isFeatured(p: { featuredRank: number | null }): boolean {
+  return p.featuredRank !== null && p.featuredRank <= FEATURED_LIMIT;
+}

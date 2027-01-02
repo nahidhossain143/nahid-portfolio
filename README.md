@@ -25,7 +25,7 @@ The Navbar **Resume** dropdown and Footer link to four role-tailored PDFs inside
 - `public/resumes/FullStack.pdf`
 - `public/resumes/ML_AI.pdf`
 
-Initial verified copies of the General CV are placed at all four paths so every link works immediately with zero 404s. Replace `Blockchain.pdf`, `FullStack.pdf`, and `ML_AI.pdf` in `public/resumes/` whenever tailored versions are updated.
+`FullStack.pdf` and `ML_AI.pdf` are tailored CVs. `Blockchain.pdf` is still a copy of the older General CV, and both need updated versions under the same filenames.
 
 ---
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, m } from "motion/react";
 import { Download, Menu, Sparkles, X } from "lucide-react";
 import { navLinks, profile, resumes } from "@/data/profile";
@@ -25,7 +26,7 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
-    const ids = navLinks.map((l) => l.href.replace(/^#/, ""));
+    const ids = navLinks.map((l) => l.href.split("#")[1]);
     const elements = ids
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
@@ -37,7 +38,7 @@ export function Navbar() {
           .filter((e) => e.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
         if (visible[0]?.target?.id) {
-          setActiveHash(`#${visible[0].target.id}`);
+          setActiveHash(`/#${visible[0].target.id}`);
         }
       },
       { rootMargin: "-22% 0px -62% 0px", threshold: [0, 0.25, 0.5] },
@@ -67,8 +68,8 @@ export function Navbar() {
     >
       <div className="container-page flex h-16 items-center justify-between gap-3">
         <div className="flex items-center gap-6 lg:gap-8">
-          <a
-            href="#top"
+          <Link
+            href="/#top"
             className="group inline-flex items-center gap-2.5 font-display text-base font-bold tracking-tight text-ink"
             aria-label={`${profile.name} home`}
           >
@@ -77,17 +78,17 @@ export function Navbar() {
             </span>
             <div className="hidden sm:block">
               <span className="block text-sm font-semibold leading-none text-ink">{profile.name}</span>
-              <span className="mt-0.5 block font-mono text-[10px] font-normal tracking-tight text-muted">
+              <span className="mt-0.5 block font-mono text-xs font-normal tracking-tight text-muted">
                 Software &amp; Systems
               </span>
             </div>
-          </a>
+          </Link>
 
           <nav aria-label="Primary" className="hidden items-center gap-0.5 lg:flex">
             {navLinks.map((item) => {
               const active = activeHash === item.href;
               return (
-                <a
+                <Link
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "location" : undefined}
@@ -99,7 +100,7 @@ export function Navbar() {
                   )}
                 >
                   {item.label}
-                </a>
+                </Link>
               );
             })}
           </nav>
@@ -115,7 +116,7 @@ export function Navbar() {
             <Sparkles className="size-3.5 text-signal-ink" aria-hidden />
             <span className="hidden xs:inline sm:inline">Ask AI</span>
             <span className="sm:hidden">AI</span>
-            <kbd className="hidden rounded border border-line bg-subtle px-1.5 py-0.5 font-mono text-[10px] text-muted sm:inline-block">
+            <kbd className="hidden rounded border border-line bg-subtle px-1.5 py-0.5 font-mono text-xs text-muted sm:inline-block">
               ⌘K
             </kbd>
           </button>
@@ -148,19 +149,19 @@ export function Navbar() {
             <div className="container-page space-y-4 py-4">
               <nav aria-label="Mobile navigation" className="grid grid-cols-2 gap-2">
                 {navLinks.map((item) => (
-                  <a
+                  <Link
                     key={item.href}
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
                     className="rounded-lg border border-line bg-bg px-3 py-2 text-xs font-medium text-ink transition-colors hover:border-line-strong"
                   >
                     {item.label}
-                  </a>
+                  </Link>
                 ))}
               </nav>
 
               <div className="border-t border-line pt-3">
-                <div className="mb-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+                <div className="mb-2 font-mono text-xs uppercase tracking-[0.08em] text-muted">
                   Professional CVs (PDF)
                 </div>
                 <div className="grid grid-cols-2 gap-2">

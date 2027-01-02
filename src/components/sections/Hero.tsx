@@ -95,7 +95,7 @@ export function Hero({ stats }: { stats: GitHubStats }) {
                 <span className="size-2 rounded-full bg-signal animate-pulse-dot" aria-hidden />
                 <span>{profile.availabilityShort}</span>
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-subtle/70 px-3 py-1 font-mono text-[11px] text-muted">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-subtle/70 px-3 py-1 font-mono text-xs text-muted">
                 <MapPin className="size-3 text-signal-ink" aria-hidden />
                 <span>{profile.location}</span>
               </span>
@@ -125,33 +125,33 @@ export function Hero({ stats }: { stats: GitHubStats }) {
             {/* Balanced Engineering + Research Key Evidence Strip */}
             <dl className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3">
               <div className="rounded-xl border border-line bg-surface p-3.5 shadow-2xs">
-                <dt className="font-mono text-[10px] uppercase tracking-[0.13em] text-muted">
+                <dt className="font-mono text-xs uppercase tracking-[0.08em] text-muted">
                   Open Engineering
                 </dt>
                 <dd className="mt-1 font-mono text-xl font-bold tabular-nums text-ink">
                   {stats.totalRepos} Repos
                 </dd>
-                <dd className="mt-0.5 text-[11px] text-muted">Web, Mobile, Ledger &amp; ML</dd>
+                <dd className="mt-0.5 text-xs text-muted">Web, Mobile, Ledger &amp; ML</dd>
               </div>
 
               <div className="rounded-xl border border-line bg-surface p-3.5 shadow-2xs">
-                <dt className="font-mono text-[10px] uppercase tracking-[0.13em] text-muted">
+                <dt className="font-mono text-xs uppercase tracking-[0.08em] text-muted">
                   Research Output
                 </dt>
                 <dd className="mt-1 font-mono text-xl font-bold tabular-nums text-ink">
                   {publications.length} Papers
                 </dd>
-                <dd className="mt-0.5 text-[11px] text-muted">Peer-reviewed &amp; active works</dd>
+                <dd className="mt-0.5 text-xs text-muted">Peer-reviewed &amp; active works</dd>
               </div>
 
               <div className="col-span-2 rounded-xl border border-line bg-surface p-3.5 shadow-2xs sm:col-span-1">
-                <dt className="font-mono text-[10px] uppercase tracking-[0.13em] text-muted">
+                <dt className="font-mono text-xs uppercase tracking-[0.08em] text-muted">
                   Academic Base
                 </dt>
                 <dd className="mt-1 font-mono text-xl font-bold tabular-nums text-ink">
                   B.Sc. CSE
                 </dd>
-                <dd className="mt-0.5 text-[11px] text-muted">{education.schoolShort}, Dhaka</dd>
+                <dd className="mt-0.5 text-xs text-muted">{education.schoolShort}, Dhaka</dd>
               </div>
             </dl>
 
@@ -208,7 +208,7 @@ export function Hero({ stats }: { stats: GitHubStats }) {
 
               <a
                 href={`mailto:${profile.email}`}
-                className="inline-flex items-center gap-1.5 font-mono text-[11px] text-muted transition-colors hover:text-signal-ink"
+                className="inline-flex items-center gap-1.5 font-mono text-xs text-muted transition-colors hover:text-signal-ink"
               >
                 <Mail className="size-3.5 text-signal-ink" aria-hidden />
                 <span>{profile.email}</span>
@@ -226,7 +226,7 @@ export function Hero({ stats }: { stats: GitHubStats }) {
               <div className="grid-lines relative flex flex-col justify-between overflow-hidden border-b border-line bg-linear-to-b from-subtle/95 via-subtle/55 to-surface px-5 pt-5 sm:px-6">
                 <div className="relative z-10 flex items-start justify-between gap-3">
                   <div>
-                    <span className="inline-block rounded-md border border-line bg-surface/90 px-2 py-0.5 font-mono text-[10px] font-medium text-signal-ink backdrop-blur-xs">
+                    <span className="inline-block rounded-md border border-line bg-surface/90 px-2 py-0.5 font-mono text-xs font-medium text-signal-ink backdrop-blur-xs">
                       {education.schoolShort} · CSE
                     </span>
                     <h2 className="mt-1.5 font-display text-lg font-bold leading-tight text-ink">
@@ -253,13 +253,13 @@ export function Hero({ stats }: { stats: GitHubStats }) {
               {/* Interactive Engineering & Systems Focus Switcher */}
               <div className="p-5 sm:p-6">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.13em] text-muted">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.08em] text-muted">
                     <Network className="size-3.5 text-signal-ink" aria-hidden />
                     <span>Core Engineering &amp; Research Domains</span>
                   </span>
                   <a
                     href="#work"
-                    className="font-mono text-[10px] font-medium text-signal-ink hover:underline"
+                    className="font-mono text-xs font-medium text-signal-ink hover:underline"
                   >
                     All work ↓
                   </a>
@@ -280,7 +280,7 @@ export function Hero({ stats }: { stats: GitHubStats }) {
                         aria-selected={selected}
                         onClick={() => setActiveTrackId(track.id)}
                         className={cn(
-                          "relative rounded-lg px-2 py-1.5 text-center text-[11px] font-medium transition-colors",
+                          "relative rounded-lg px-2 py-1.5 text-center text-xs font-medium transition-colors",
                           selected ? "text-ink" : "text-muted hover:text-ink",
                         )}
                       >
@@ -291,7 +291,7 @@ export function Hero({ stats }: { stats: GitHubStats }) {
                             className="absolute inset-0 rounded-lg border border-line bg-surface shadow-2xs"
                           />
                         )}
-                        <span className="relative block truncate">{track.label}</span>
+                        <span className="relative block leading-tight">{track.label}</span>
                       </button>
                     );
                   })}
@@ -307,10 +307,10 @@ export function Hero({ stats }: { stats: GitHubStats }) {
                     className="mt-3 rounded-xl border border-line bg-bg p-3.5"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-1.5">
-                      <span className="font-mono text-[11px] font-semibold text-ink">
+                      <span className="font-mono text-xs font-semibold text-ink">
                         {activeTrack.systemRef}
                       </span>
-                      <span className="rounded-full bg-signal-soft px-2 py-0.5 font-mono text-[10px] font-medium text-signal-ink">
+                      <span className="rounded-full bg-signal-soft px-2 py-0.5 font-mono text-xs font-medium text-signal-ink">
                         {activeTrack.domainNote}
                       </span>
                     </div>
@@ -324,21 +324,21 @@ export function Hero({ stats }: { stats: GitHubStats }) {
                           key={step}
                           className="rounded-lg border border-line bg-surface px-2.5 py-2"
                         >
-                          <div className="font-mono text-[9px] uppercase tracking-wider text-signal-ink">
+                          <div className="font-mono text-xs uppercase tracking-wider text-signal-ink">
                             0{index + 1}
                           </div>
-                          <div className="mt-0.5 text-[11px] font-semibold leading-tight text-ink">
+                          <div className="mt-0.5 text-xs font-semibold leading-tight text-ink">
                             {step}
                           </div>
                         </li>
                       ))}
                     </ol>
 
-                    <p className="mt-2.5 text-xs leading-relaxed text-muted">
+                    <p className="mt-2.5 text-sm leading-relaxed text-muted">
                       {activeTrack.summary}
                     </p>
 
-                    <div className="mt-2 inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-ink">
+                    <div className="mt-2 inline-flex items-center gap-1.5 font-mono text-xs font-medium text-ink">
                       <CheckCircle2 className="size-3.5 text-signal-ink" aria-hidden />
                       <span>{activeTrack.metric}</span>
                     </div>
@@ -349,7 +349,7 @@ export function Hero({ stats }: { stats: GitHubStats }) {
                 <form onSubmit={handleQuickAsk} className="mt-4 border-t border-line pt-3.5">
                   <label
                     htmlFor="hero-ai-input"
-                    className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.12em] text-muted"
+                    className="flex items-center justify-between font-mono text-xs uppercase tracking-[0.08em] text-muted"
                   >
                     <span className="inline-flex items-center gap-1.5">
                       <Sparkles className="size-3 text-signal-ink" aria-hidden />
@@ -385,7 +385,7 @@ export function Hero({ stats }: { stats: GitHubStats }) {
                         key={chip}
                         type="button"
                         onClick={() => openWith(`Tell me about Nahid's ${chip.toLowerCase()}`)}
-                        className="inline-flex items-center gap-1 rounded-md border border-line bg-subtle/60 px-2 py-0.5 font-mono text-[10px] text-muted transition-colors hover:border-line-strong hover:text-ink"
+                        className="inline-flex items-center gap-1 rounded-md border border-line bg-subtle/60 px-2 py-0.5 font-mono text-xs text-muted transition-colors hover:border-line-strong hover:text-ink"
                       >
                         <Layers className="size-2.5 text-signal-ink" aria-hidden />
                         <span>{chip}</span>

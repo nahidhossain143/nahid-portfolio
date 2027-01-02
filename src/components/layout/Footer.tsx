@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { education, navLinks, profile, resumes } from "@/data/profile";
 import type { GitHubStats } from "@/types";
@@ -17,7 +18,7 @@ export function Footer({ stats }: { stats: GitHubStats }) {
                 <span className="block font-display text-base font-semibold leading-tight text-ink">
                   {profile.name}
                 </span>
-                <span className="block font-mono text-[10.5px] text-muted">
+                <span className="block font-mono text-xs text-muted">
                   {education.degree} · {education.schoolShort}
                 </span>
               </div>
@@ -25,7 +26,7 @@ export function Footer({ stats }: { stats: GitHubStats }) {
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted">
               {profile.heroDescription}
             </p>
-            <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 font-mono text-[11px] text-muted">
+            <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 font-mono text-xs text-muted">
               <span className="size-1.5 rounded-full bg-signal animate-pulse-dot" aria-hidden />
               <span className="tabular-nums">
                 GitHub sync: {stats.totalRepos} public repos · last push {formatDate(stats.lastPushedAt)}
@@ -35,20 +36,20 @@ export function Footer({ stats }: { stats: GitHubStats }) {
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-7">
             <div>
-              <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">Navigation</h3>
+              <h3 className="font-mono text-xs uppercase tracking-[0.08em] text-muted">Navigation</h3>
               <ul className="mt-3 space-y-2 text-sm">
                 {navLinks.map((item) => (
                   <li key={item.href}>
-                    <a href={item.href} className="text-ink/85 transition-colors hover:text-signal-ink">
+                    <Link href={item.href} className="text-ink/85 transition-colors hover:text-signal-ink">
                       {item.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
             </div>
 
             <div>
-              <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">Professional CVs</h3>
+              <h3 className="font-mono text-xs uppercase tracking-[0.08em] text-muted">Professional CVs</h3>
               <ul className="mt-3 space-y-2 text-sm">
                 {resumes.map((r) => (
                   <li key={r.id}>
@@ -67,7 +68,7 @@ export function Footer({ stats }: { stats: GitHubStats }) {
             </div>
 
             <div>
-              <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">Profiles &amp; Contact</h3>
+              <h3 className="font-mono text-xs uppercase tracking-[0.08em] text-muted">Profiles &amp; Contact</h3>
               <ul className="mt-3 space-y-2 text-sm">
                 <li>
                   <a

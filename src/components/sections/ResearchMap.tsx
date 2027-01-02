@@ -179,7 +179,7 @@ const mapNodes: MapNode[] = [
       {
         name: "Provenance-Oriented Bengali RAG",
         role: "Peer-Reviewed · Accepted",
-        metric: "98% source-tagged vs 19% truly supported",
+        metric: "98% of sentences tagged, 19% of citations supported",
         anchor: "#paper-bengali-rag",
       },
       {
@@ -214,7 +214,7 @@ export function ResearchMap() {
           <div className="spot grid-lines overflow-hidden rounded-3xl border border-line p-5 shadow-panel sm:p-7">
             {/* Interactive SVG Network Diagram (Desktop / Tablet) */}
             <div className="hidden md:block">
-              <div className="mb-3 flex items-center justify-between font-mono text-[11px] text-muted">
+              <div className="mb-3 flex items-center justify-between font-mono text-xs text-muted">
                 <span>INTERACTIVE RESEARCH CONVERGENCE GRAPH · SELECT ANY NODE TO INSPECT</span>
                 <span className="text-signal-ink">
                   Stage {activeNode.step} / 0{mapNodes.length}
@@ -299,7 +299,7 @@ export function ResearchMap() {
                           textAnchor="middle"
                           dy="4"
                           fill={selected ? "#04130f" : "#f4f4f0"}
-                          className="font-mono text-[11px] font-bold"
+                          className="font-mono text-xs font-bold"
                         >
                           {node.step}
                         </text>
@@ -307,7 +307,7 @@ export function ResearchMap() {
                           y="40"
                           textAnchor="middle"
                           fill={selected ? "#2dd4bf" : "#d4d6dd"}
-                          className="font-sans text-[11px] font-semibold"
+                          className="font-sans text-xs font-semibold"
                         >
                           {node.shortTitle}
                         </text>
@@ -342,7 +342,7 @@ export function ResearchMap() {
                       )}
                     >
                       <Icon className="size-3.5 shrink-0" aria-hidden />
-                      <span className="font-mono text-[10px] opacity-80">{node.step}</span>
+                      <span className="font-mono text-xs opacity-80">{node.step}</span>
                       <span>{node.shortTitle}</span>
                     </button>
                     {idx < mapNodes.length - 1 && (
@@ -364,7 +364,7 @@ export function ResearchMap() {
                 className="mt-5 grid gap-5 rounded-2xl border border-line bg-surface p-5 lg:grid-cols-12 lg:p-6"
               >
                 <div className="lg:col-span-7">
-                  <div className="inline-flex items-center gap-2 font-mono text-[11px] text-signal-ink">
+                  <div className="inline-flex items-center gap-2 font-mono text-xs text-signal-ink">
                     <span>STAGE {activeNode.step}</span>
                     <span aria-hidden>·</span>
                     <span>RESEARCH LAYER</span>
@@ -392,7 +392,7 @@ export function ResearchMap() {
 
                 <div className="flex flex-col justify-between rounded-xl border border-line bg-bg p-4 lg:col-span-5">
                   <div>
-                    <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+                    <div className="font-mono text-xs uppercase tracking-[0.08em] text-muted">
                       Papers &amp; Systems at This Layer
                     </div>
                     <div className="mt-3 space-y-2.5">
@@ -408,8 +408,8 @@ export function ResearchMap() {
                             </span>
                             <ArrowUpRight className="size-3.5 text-muted group-hover:text-signal-ink" aria-hidden />
                           </div>
-                          <div className="mt-0.5 font-mono text-[10px] text-muted">{work.role}</div>
-                          <div className="mt-1.5 font-mono text-[11px] text-signal-ink">{work.metric}</div>
+                          <div className="mt-0.5 font-mono text-xs text-muted">{work.role}</div>
+                          <div className="mt-1.5 font-mono text-xs text-signal-ink">{work.metric}</div>
                         </a>
                       ))}
                     </div>

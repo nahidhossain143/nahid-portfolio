@@ -11,7 +11,7 @@ export const profile = {
   shortName: "Nahid",
   monogram: "NH.",
   roleBadge: "Software Engineer & Computer Science Researcher",
-  heroHeadline: "Building Verifiable Systems across Full-Stack Software, Applied AI & Distributed Computing.",
+  heroHeadline: "I build systems that make digital media and AI answers verifiable.",
   heroDescription:
     "Software engineer and Computer Science researcher building production web applications, cryptographic media provenance protocols, decentralized infrastructure, and grounded retrieval-augmented AI systems.",
   tagline: "Software Engineer & CS Researcher · Full-Stack, Applied AI & Distributed Systems",
@@ -57,7 +57,7 @@ export const education = {
   school: "Ahsanullah University of Science and Technology (AUST)",
   schoolShort: "AUST",
   city: "Dhaka, Bangladesh",
-  period: "Nov 2022 – Present",
+  period: "Nov 2022 – Jan 2027 (expected)",
   statusNote: "Final-semester undergraduate",
   cgpa: "3.256",
   cgpaScale: "4.00",
@@ -119,7 +119,7 @@ export const academicTimeline: AcademicTimelineItem[] = [
     category: "leadership",
   },
   {
-    period: "Nov 2022 – Present",
+    period: "Nov 2022 – Jan 2027 (expected)",
     title: "B.Sc. in Computer Science and Engineering",
     organization: "Ahsanullah University of Science and Technology (AUST), Dhaka",
     detail:
@@ -188,7 +188,7 @@ export const resumes: ResumeLink[] = [
     file: "FullStack.pdf",
     focus: "Next.js, TypeScript, Node.js, PostgreSQL, Prisma & system delivery",
     audience: "For software & full-stack engineering roles",
-    highlights: ["VintBD & client platforms", "Cross-platform Flutter", "REST APIs & databases"],
+    highlights: ["VintBD & client platforms", "TrackBangla Flutter app", "PostgreSQL & Prisma"],
   },
   {
     id: "academic",
@@ -215,15 +215,15 @@ export const resumes: ResumeLink[] = [
     file: "ML_AI.pdf",
     focus: "Hybrid RAG, cross-lingual retrieval, NLI citation audits & LLM agents",
     audience: "For applied AI, NLP & ML engineering roles",
-    highlights: ["Bengali RAG (0.62 R@20)", "TRIAGE 240 trajectories", "InsightDocs & SecureEther"],
+    highlights: ["Bengali RAG (0.62 R@20)", "TRIAGE 240 trajectories", "XLM-RoBERTa fine-tuning"],
   },
 ];
 
 export const navLinks = [
-  { label: "Projects", href: "#work" },
-  { label: "Research", href: "#research" },
-  { label: "Architecture Map", href: "#research-map" },
-  { label: "Skills", href: "#stack" },
-  { label: "Academic & CVs", href: "#about" },
-  { label: "Contact", href: "#contact" },
+  { label: "Projects", href: "/#work" },
+  { label: "Research", href: "/#research" },
+  { label: "Architecture Map", href: "/#research-map" },
+  { label: "Skills", href: "/#stack" },
+  { label: "Academic & CVs", href: "/#about" },
+  { label: "Contact", href: "/#contact" },
 ] as const;

@@ -5,14 +5,14 @@ import { ArrowUpDown, Search, X } from "lucide-react";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { ProjectDrawer } from "@/components/projects/ProjectDrawer";
 import type { Project } from "@/types";
-import { cn } from "@/lib/utils";
+import { cn, isFeatured } from "@/lib/utils";
 
 type FilterTab = "featured" | "all" | "blockchain" | "ai-ml" | "fullstack";
 type SortMode = "featured" | "updated" | "stars";
 
 const tabs: { id: FilterTab; label: string }[] = [
-  { id: "featured", label: "Featured Systems" },
-  { id: "all", label: "All Repositories" },
+  { id: "featured", label: "Featured" },
+  { id: "all", label: "All projects" },
   { id: "blockchain", label: "Blockchain & Security" },
   { id: "ai-ml", label: "AI & Retrieval" },
   { id: "fullstack", label: "Full-Stack, Mobile & 3D" },
@@ -34,7 +34,7 @@ export function ProjectExplorer({ projects }: { projects: Project[] }) {
 
   const counts = useMemo(() => {
     return {
-      featured: projects.filter((p) => p.featuredRank !== null).length,
+      featured: projects.filter(isFeatured).length,
       all: projects.length,
       blockchain: projects.filter((p) => p.domain === "blockchain").length,
       "ai-ml": projects.filter((p) => p.domain === "ai-ml").length,
@@ -48,7 +48,7 @@ export function ProjectExplorer({ projects }: { projects: Project[] }) {
     return projects
       .filter((p) => {
         // When user types a search query, search across all repos unless a domain tab is active
-        if (!q && activeTab === "featured" && p.featuredRank === null) return false;
+        if (!q && activeTab === "featured" && !isFeatured(p)) return false;
         if (activeTab === "blockchain" && p.domain !== "blockchain") return false;
         if (activeTab === "ai-ml" && p.domain !== "ai-ml") return false;
         if (activeTab === "fullstack" && p.domain !== "fullstack") return false;
@@ -109,7 +109,7 @@ export function ProjectExplorer({ projects }: { projects: Project[] }) {
                 <span>{tab.label}</span>
                 <span
                   className={cn(
-                    "font-mono text-[10px] tabular-nums",
+                    "font-mono text-xs tabular-nums",
                     active ? "text-bg/80" : "text-muted",
                   )}
                 >
@@ -173,7 +173,7 @@ export function ProjectExplorer({ projects }: { projects: Project[] }) {
         <div className="rounded-2xl border border-line bg-surface p-10 text-center">
           <p className="font-display text-base font-semibold text-ink">No matching systems found</p>
           <p className="mt-1 text-xs text-muted">
-            Try clearing your search query or switching to All Repositories.
+            Try clearing your search query or switching to All projects.
           </p>
           <button
             type="button"
@@ -183,7 +183,7 @@ export function ProjectExplorer({ projects }: { projects: Project[] }) {
             }}
             className="mt-4 inline-flex h-8 items-center rounded-full border border-line bg-bg px-3.5 text-xs font-medium text-ink hover:border-line-strong"
           >
-            View all repositories
+            View all projects
           </button>
         </div>
       ) : (
@@ -201,7 +201,7 @@ export function ProjectExplorer({ projects }: { projects: Project[] }) {
                 onClick={() => setActiveTab("all")}
                 className="inline-flex h-9 items-center gap-2 rounded-full border border-line bg-surface px-4 text-xs font-medium text-ink transition-colors hover:border-line-strong hover:bg-subtle"
               >
-                <span>Browse all {projects.length} synced GitHub &amp; research systems</span>
+                <span>Browse all {projects.length} projects</span>
               </button>
             </div>
           )}

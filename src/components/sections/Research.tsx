@@ -42,10 +42,10 @@ function PaperDetailPanel({ paper, bib }: { paper: Publication; bib: string }) {
         {/* System Architecture / Methodology Pipeline Diagram */}
         <div className="rounded-xl border border-line bg-bg p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+            <span className="font-mono text-xs uppercase tracking-[0.08em] text-muted">
               System Architecture &amp; Verification Pipeline
             </span>
-            <span className="font-mono text-[10px] text-signal-ink">{paper.short}</span>
+            <span className="font-mono text-xs text-signal-ink">{paper.short}</span>
           </div>
 
           <ol className="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
@@ -56,13 +56,13 @@ function PaperDetailPanel({ paper, bib }: { paper: Publication; bib: string }) {
               >
                 <div>
                   <div className="flex items-center justify-between gap-1">
-                    <span className="font-mono text-[10px] font-semibold text-signal-ink">{step.stage}</span>
+                    <span className="font-mono text-xs font-semibold text-signal-ink">{step.stage}</span>
                     {i < paper.architectureSteps.length - 1 && (
                       <ArrowRight className="hidden size-3 text-muted lg:inline-block" aria-hidden />
                     )}
                   </div>
                   <div className="mt-1 font-display text-xs font-semibold text-ink">{step.component}</div>
-                  <p className="mt-1 text-[11px] leading-relaxed text-muted">{step.detail}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-muted">{step.detail}</p>
                 </div>
               </li>
             ))}
@@ -72,30 +72,30 @@ function PaperDetailPanel({ paper, bib }: { paper: Publication; bib: string }) {
         {/* Abstract, Problem & Methodology 3-column academic brief */}
         <div className="grid gap-4 lg:grid-cols-3">
           <div className="rounded-xl border border-line bg-bg p-4">
-            <h4 className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">Abstract</h4>
-            <p className="mt-2 text-xs leading-relaxed text-ink/90">{paper.abstract}</p>
+            <h4 className="font-mono text-xs uppercase tracking-[0.08em] text-muted">Abstract</h4>
+            <p className="mt-2 text-sm leading-relaxed text-ink/90">{paper.abstract}</p>
           </div>
 
           <div className="rounded-xl border border-line bg-bg p-4">
-            <h4 className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">Problem Statement</h4>
-            <p className="mt-2 text-xs leading-relaxed text-ink/90">{paper.problem}</p>
+            <h4 className="font-mono text-xs uppercase tracking-[0.08em] text-muted">Problem Statement</h4>
+            <p className="mt-2 text-sm leading-relaxed text-ink/90">{paper.problem}</p>
           </div>
 
           <div className="rounded-xl border border-line bg-bg p-4">
-            <h4 className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">Proposed Methodology</h4>
-            <p className="mt-2 text-xs leading-relaxed text-ink/90">{paper.methodology}</p>
+            <h4 className="font-mono text-xs uppercase tracking-[0.08em] text-muted">Proposed Methodology</h4>
+            <p className="mt-2 text-sm leading-relaxed text-ink/90">{paper.methodology}</p>
           </div>
         </div>
 
         {/* Key Contributions + Verified Experimental Results */}
         <div className="grid gap-4 lg:grid-cols-12">
           <div className="rounded-xl border border-line bg-bg p-4 lg:col-span-7">
-            <h4 className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+            <h4 className="font-mono text-xs uppercase tracking-[0.08em] text-muted">
               Key Research Contributions
             </h4>
             <ul className="mt-2.5 space-y-2">
               {paper.contributions.map((c) => (
-                <li key={c} className="flex items-start gap-2 text-xs leading-relaxed text-ink/90">
+                <li key={c} className="flex items-start gap-2 text-sm leading-relaxed text-ink/90">
                   <CheckCircle2 className="mt-0.5 size-3.5 shrink-0 text-signal-ink" aria-hidden />
                   <span>{c}</span>
                 </li>
@@ -104,14 +104,14 @@ function PaperDetailPanel({ paper, bib }: { paper: Publication; bib: string }) {
           </div>
 
           <div className="rounded-xl border border-line bg-bg p-4 lg:col-span-5">
-            <h4 className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+            <h4 className="font-mono text-xs uppercase tracking-[0.08em] text-muted">
               Verified Findings &amp; Benchmarks
             </h4>
             <dl className="mt-2.5 space-y-2.5">
               {paper.results.map((r) => (
                 <div key={r.metric} className="rounded-lg border border-line bg-surface p-2.5">
                   <dt className="font-mono text-xs font-semibold text-ink">{r.metric}</dt>
-                  <dd className="mt-0.5 text-[11px] leading-snug text-muted">{r.detail}</dd>
+                  <dd className="mt-0.5 text-xs leading-snug text-muted">{r.detail}</dd>
                 </div>
               ))}
             </dl>
@@ -121,14 +121,14 @@ function PaperDetailPanel({ paper, bib }: { paper: Publication; bib: string }) {
         {/* Technologies + Access / BibTeX Drawer */}
         <div className="flex flex-col justify-between gap-3 rounded-xl border border-line bg-bg p-4 sm:flex-row sm:items-center">
           <div>
-            <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+            <div className="font-mono text-xs uppercase tracking-[0.08em] text-muted">
               Technologies &amp; Methods Used
             </div>
             <div className="mt-1.5 flex flex-wrap gap-1.5">
               {paper.technologies.map((tech) => (
                 <span
                   key={tech}
-                  className="rounded-md border border-line bg-surface px-2 py-0.5 font-mono text-[11px] text-ink"
+                  className="rounded-md border border-line bg-surface px-2 py-0.5 font-mono text-xs text-ink"
                 >
                   {tech}
                 </span>
@@ -142,7 +142,7 @@ function PaperDetailPanel({ paper, bib }: { paper: Publication; bib: string }) {
                 href={paper.doiUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-ink px-3 font-mono text-[11px] font-medium text-bg hover:opacity-90"
+                className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-ink px-3 font-mono text-xs font-medium text-bg hover:opacity-90"
               >
                 <BookOpenCheck className="size-3.5" aria-hidden />
                 <span>DOI / Publication</span>
@@ -154,7 +154,7 @@ function PaperDetailPanel({ paper, bib }: { paper: Publication; bib: string }) {
                 href={paper.pdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-line bg-surface px-3 font-mono text-[11px] font-medium text-ink hover:border-line-strong"
+                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-line bg-surface px-3 font-mono text-xs font-medium text-ink hover:border-line-strong"
               >
                 <FileText className="size-3.5 text-signal-ink" aria-hidden />
                 <span>Paper PDF</span>
@@ -162,7 +162,7 @@ function PaperDetailPanel({ paper, bib }: { paper: Publication; bib: string }) {
             ) : (
               <a
                 href={`mailto:${profile.email}?subject=${encodeURIComponent(`Manuscript Request: ${paper.short}`)}`}
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-line bg-surface px-3 font-mono text-[11px] font-medium text-ink transition-colors hover:border-line-strong"
+                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-line bg-surface px-3 font-mono text-xs font-medium text-ink transition-colors hover:border-line-strong"
                 title="Camera-ready or review manuscript shared directly with academic reviewers and supervisors"
               >
                 <Mail className="size-3.5 text-signal-ink" aria-hidden />
@@ -174,7 +174,7 @@ function PaperDetailPanel({ paper, bib }: { paper: Publication; bib: string }) {
               type="button"
               onClick={() => setShowBib((v) => !v)}
               aria-expanded={showBib}
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-line bg-surface px-3 font-mono text-[11px] font-medium text-ink transition-colors hover:border-line-strong"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-line bg-surface px-3 font-mono text-xs font-medium text-ink transition-colors hover:border-line-strong"
             >
               <Quote className="size-3" aria-hidden />
               <span>{showBib ? "Hide BibTeX" : "View BibTeX"}</span>
@@ -193,19 +193,19 @@ function PaperDetailPanel({ paper, bib }: { paper: Publication; bib: string }) {
             >
               <div className="rounded-xl border border-line bg-subtle/70 p-3.5">
                 <div className="mb-2 flex items-center justify-between">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+                  <span className="font-mono text-xs uppercase tracking-[0.08em] text-muted">
                     BibTeX Citation ({paper.bibKey})
                   </span>
                   <CopyButton
                     value={bib}
                     toast={`Copied BibTeX for ${paper.short}`}
                     label={`Copy BibTeX for ${paper.short}`}
-                    className="h-7 rounded-md border border-line bg-surface px-2.5 font-mono text-[10px] font-medium text-ink hover:border-line-strong"
+                    className="h-7 rounded-md border border-line bg-surface px-2.5 font-mono text-xs font-medium text-ink hover:border-line-strong"
                   >
                     <span>Copy BibTeX</span>
                   </CopyButton>
                 </div>
-                <pre className="overflow-x-auto font-mono text-[11px] leading-relaxed text-ink">{bib}</pre>
+                <pre className="overflow-x-auto font-mono text-sm leading-relaxed text-ink">{bib}</pre>
               </div>
             </m.div>
           )}
@@ -257,7 +257,7 @@ export function Research() {
         <div className="mb-8 grid gap-3 sm:grid-cols-3">
           <div className="callout rounded-2xl border border-line p-4 sm:p-5">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
+              <span className="font-mono text-xs uppercase tracking-[0.08em] text-muted">
                 Peer-Reviewed · Accepted
               </span>
               <span className="size-2 rounded-full bg-signal" aria-hidden />
@@ -270,7 +270,7 @@ export function Research() {
 
           <div className="callout rounded-2xl border border-line p-4 sm:p-5">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
+              <span className="font-mono text-xs uppercase tracking-[0.08em] text-muted">
                 Conditionally Accepted
               </span>
               <span className="size-2 rounded-full bg-[#d97706]" aria-hidden />
@@ -283,7 +283,7 @@ export function Research() {
 
           <div className="callout rounded-2xl border border-line p-4 sm:p-5">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
+              <span className="font-mono text-xs uppercase tracking-[0.08em] text-muted">
                 Manuscripts Under Review
               </span>
               <span className="size-2 rounded-full bg-violet-ink" aria-hidden />
@@ -322,7 +322,7 @@ export function Research() {
                   <span className="sm:hidden">{cat.shortLabel}</span>
                   <span
                     className={cn(
-                      "font-mono text-[10px] tabular-nums",
+                      "font-mono text-xs tabular-nums",
                       active ? "text-bg/80" : "text-muted",
                     )}
                   >
@@ -352,7 +352,7 @@ export function Research() {
                   {/* Header Metadata & Quick Actions */}
                   <div className="flex flex-wrap items-center justify-between gap-2.5">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="inline-flex h-6 items-center rounded-md border border-line bg-subtle px-2 font-mono text-[11px] font-semibold tabular-nums text-ink">
+                      <span className="inline-flex h-6 items-center rounded-md border border-line bg-subtle px-2 font-mono text-xs font-semibold tabular-nums text-ink">
                         [{paper.code}]
                       </span>
                       <StatusPill status={paper.status}>{statusText(paper)}</StatusPill>
@@ -365,7 +365,7 @@ export function Research() {
                           href={paper.repoUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex h-7 items-center gap-1 rounded-lg border border-line bg-bg px-2.5 font-mono text-[11px] font-medium text-ink transition-colors hover:border-line-strong hover:bg-subtle"
+                          className="inline-flex h-7 items-center gap-1 rounded-lg border border-line bg-bg px-2.5 font-mono text-xs font-medium text-ink transition-colors hover:border-line-strong hover:bg-subtle"
                         >
                           <GitBranch className="size-3 text-signal-ink" aria-hidden />
                           <span>Repository</span>
@@ -377,7 +377,7 @@ export function Research() {
                         value={bib}
                         toast={`Copied BibTeX for ${paper.short}`}
                         label={`Copy BibTeX citation for ${paper.short}`}
-                        className="h-7 rounded-lg border border-line bg-bg px-2.5 font-mono text-[11px] font-medium text-ink transition-colors hover:border-line-strong hover:bg-subtle"
+                        className="h-7 rounded-lg border border-line bg-bg px-2.5 font-mono text-xs font-medium text-ink transition-colors hover:border-line-strong hover:bg-subtle"
                       >
                         <span>Copy BibTeX</span>
                       </CopyButton>
@@ -388,7 +388,7 @@ export function Research() {
                         aria-expanded={isExpanded}
                         aria-controls={`paper-detail-${paper.id}`}
                         className={cn(
-                          "inline-flex h-7 items-center gap-1 rounded-lg border px-2.5 font-mono text-[11px] font-medium transition-colors",
+                          "inline-flex h-7 items-center gap-1 rounded-lg border px-2.5 font-mono text-xs font-medium transition-colors",
                           isExpanded
                             ? "border-ink bg-ink text-bg"
                             : "border-line bg-bg text-ink hover:border-line-strong hover:bg-subtle",
@@ -439,7 +439,7 @@ export function Research() {
                     <span aria-hidden className="hidden text-line-strong sm:inline">
                       ·
                     </span>
-                    <p className="font-mono text-[11px] text-signal-ink">{paper.authorContribution}</p>
+                    <p className="font-mono text-xs text-signal-ink">{paper.authorContribution}</p>
                   </div>
 
                   {/* Concise Summary */}

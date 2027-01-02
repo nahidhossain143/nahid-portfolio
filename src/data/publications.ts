@@ -150,7 +150,7 @@ export const publications: Publication[] = [
     contributions: [
       "Built a multi-view hybrid retrieval stack raising Recall@20 from 0.20 to 0.62 on 113 Bengali TyDi QA benchmark questions over 33,961 chunks.",
       "Quantified the gap between gold-passage QA (0.60 F1 with fine-tuned XLM-RoBERTa) and end-to-end retrieval-conditioned QA (0.18 F1).",
-      "Demonstrated via mDeBERTa NLI auditing that 98% of generated sentences carried source tags while only 19% were genuinely supported by their cited evidence.",
+      "Demonstrated via mDeBERTa NLI auditing that 98% of generated sentences carried source tags, but only 19% of citations were judged supported by the cited passage.",
     ],
     results: [
       {
@@ -162,11 +162,11 @@ export const publications: Publication[] = [
         detail: "Isolates retrieval quality as the primary bottleneck in Bengali extractive/generative QA.",
       },
       {
-        metric: "98% tagged vs 19% supported",
+        metric: "98% of sentences tagged, 19% of citations supported",
         detail: "mDeBERTa NLI audit exposing surface citation hallucination versus true textual entailment.",
       },
     ],
-    metrics: ["Recall@20 0.20 → 0.62", "33,961 chunks", "98% tagged vs 19% supported"],
+    metrics: ["Recall@20 0.20 → 0.62", "33,961 chunks", "19% of citations supported"],
     technologies: [
       "Python",
       "BM25",
@@ -197,7 +197,7 @@ export const publications: Publication[] = [
       {
         stage: "04 · Provenance Audit",
         component: "mDeBERTa NLI Entailment",
-        detail: "Verifies whether each cited passage truly supports its generated claim (19% vs 98%).",
+        detail: "Verifies whether each cited passage supports its generated claim (19% of citations did).",
       },
     ],
     bibKey: "hossain2026bengalirag",

@@ -9,5 +9,5 @@ Place the four role-specific resume PDFs in this directory using these exact fil
 4. ML_AI.pdf                      -> /resumes/ML_AI.pdf                      (AI, ML, NLP & Retrieval Systems CV)
 
 Notes:
-- Initial copies of Nahid's verified General CV are pre-populated so every link in the Navbar Resume dropdown resolves cleanly with HTTP 200 out of the box.
-- Replace Blockchain.pdf, FullStack.pdf, and ML_AI.pdf with tailored versions whenever updated; no code changes are required.
+- FullStack.pdf and ML_AI.pdf are tailored CVs.
+- Blockchain.pdf is still a copy of the older General CV. Replace both with updated versions under the same filenames.

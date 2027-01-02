@@ -65,7 +65,7 @@ export function NahidChatbot() {
             <span className="size-2 rounded-full bg-signal animate-pulse-dot" aria-hidden />
             <Sparkles className="size-3.5 text-signal-ink" aria-hidden />
             <span>Ask Assistant</span>
-            <kbd className="hidden rounded border border-line bg-surface px-1.5 py-0.5 font-mono text-[10px] text-muted sm:inline-block">
+            <kbd className="hidden rounded border border-line bg-surface px-1.5 py-0.5 font-mono text-xs text-muted sm:inline-block">
               ⌘K
             </kbd>
           </m.button>
@@ -104,11 +104,11 @@ export function NahidChatbot() {
                   <div>
                     <div className="flex items-center gap-1.5">
                       <span className="font-display text-xs font-bold text-ink">Portfolio Assistant</span>
-                      <span className="rounded bg-signal-soft px-1.5 py-0.5 font-mono text-[9px] font-medium text-signal-ink">
+                      <span className="rounded bg-signal-soft px-1.5 py-0.5 font-mono text-xs font-medium text-signal-ink">
                         {source === "fallback" ? "VERIFIED KB" : "GEMINI AI"}
                       </span>
                     </div>
-                    <p className="font-mono text-[10px] text-muted">Grounded in papers, CVs &amp; live GitHub</p>
+                    <p className="font-mono text-xs text-muted">Grounded in papers, CVs &amp; live GitHub</p>
                   </div>
                 </div>
 
@@ -119,7 +119,7 @@ export function NahidChatbot() {
                       onClick={clearChat}
                       title="Clear conversation"
                       aria-label="Clear chat history"
-                      className="inline-flex h-7 items-center gap-1 rounded-lg border border-line bg-surface px-2 font-mono text-[10px] text-muted transition-colors hover:border-line-strong hover:text-ink"
+                      className="inline-flex h-7 items-center gap-1 rounded-lg border border-line bg-surface px-2 font-mono text-xs text-muted transition-colors hover:border-line-strong hover:text-ink"
                     >
                       <RotateCcw className="size-3" aria-hidden />
                       <span>Clear</span>
@@ -141,17 +141,17 @@ export function NahidChatbot() {
                 {messages.length === 0 ? (
                   <div className="space-y-3.5">
                     <div className="rounded-xl border border-line bg-surface p-3.5">
-                      <div className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-signal-ink">
+                      <div className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.08em] text-signal-ink">
                         <Sparkles className="size-3" aria-hidden />
                         <span>English · বাংলা · Banglish</span>
                       </div>
-                      <p className="mt-1.5 text-xs leading-relaxed text-ink">
+                      <p className="mt-1.5 text-sm leading-relaxed text-ink">
                         Ask about Md Nahid Hossain&apos;s software engineering projects, full-stack &amp; AI systems, research publications, tech stack, or availability.
                       </p>
                     </div>
 
                     <div className="space-y-1.5">
-                      <div className="px-1 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+                      <div className="px-1 font-mono text-xs uppercase tracking-[0.08em] text-muted">
                         Suggested Inquiries
                       </div>
                       {starterQuestions.map((q) => (
